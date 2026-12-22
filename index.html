@@ -46,8 +46,10 @@
       --shell-border-hi: #4b4f63;
       --shell-border-lo: #0f1016;
       --panel-bg: #161821;
-      --panel-inset: #10121a;
-      --panel-border: #383c4e;
+      --panel-inset: #222638;
+      --panel-border: #464c64;
+      --board-frame: #9eb4e0;
+      --board-glow: rgba(130, 166, 235, 0.24);
       --accent-gold: #f5b942;
       --accent-gold-dark: #b87c14;
       --accent-red: #e04f4f;
@@ -68,8 +70,10 @@
       --shell-border-hi: #eceae0;
       --shell-border-lo: #858173;
       --panel-bg: #9ca86f;
-      --panel-inset: #8b9a5b;
-      --panel-border: #5c6838;
+      --panel-inset: #768548;
+      --panel-border: #465226;
+      --board-frame: #182b0c;
+      --board-glow: rgba(15, 56, 15, 0.22);
       --accent-gold: #424f1e;
       --accent-gold-dark: #28320f;
       --accent-red: #9b2242;
@@ -90,8 +94,10 @@
       --shell-border-hi: #fffcf5;
       --shell-border-lo: #9c8c70;
       --panel-bg: #8c1d24;
-      --panel-inset: #641117;
-      --panel-border: #c59b47;
+      --panel-inset: #540f15;
+      --panel-border: #d9b056;
+      --board-frame: #f5cf6e;
+      --board-glow: rgba(245, 207, 110, 0.26);
       --accent-gold: #e8b84b;
       --accent-gold-dark: #9c6e18;
       --accent-red: #b9242d;
@@ -112,8 +118,10 @@
       --shell-border-hi: #b58d42;
       --shell-border-lo: #0a0805;
       --panel-bg: #19130b;
-      --panel-inset: #100c06;
-      --panel-border: #8a692b;
+      --panel-inset: #2a2011;
+      --panel-border: #b88c3b;
+      --board-frame: #ffd263;
+      --board-glow: rgba(255, 210, 99, 0.26);
       --accent-gold: #ffd363;
       --accent-gold-dark: #a6781b;
       --accent-red: #e05246;
@@ -200,16 +208,19 @@
       font-weight: 700;
     }
 
-    /* Board frame with subtle CRT/bevel feel */
+    /* Board frame with crisp high-contrast well boundary */
     .board-bezel {
       background: var(--panel-inset);
-      border: 3px solid var(--panel-border);
-      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.14);
+      border: 3px solid var(--board-frame);
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.65), 0 0 18px var(--board-glow), inset 0 4px 10px rgba(0, 0, 0, 0.5);
       position: relative;
     }
+    #gameCanvas {
+      box-shadow: 0 0 0 2px var(--board-frame);
+    }
     .board-bezel.fever-active {
-      border-color: #f7c948;
-      box-shadow: 0 0 18px rgba(247, 201, 72, 0.55), inset 0 0 12px rgba(247, 201, 72, 0.35);
+      border-color: #ffe070;
+      box-shadow: 0 0 22px rgba(247, 201, 72, 0.72), inset 0 0 12px rgba(247, 201, 72, 0.35);
     }
 
     /* Single-screen H5 & Desktop playfield sizing */
@@ -853,10 +864,12 @@
           name: '經典街機原色',
           desc: '高對比復古街機機台與經典立體糖果色方塊',
           cost: 0,
-          boardBg: '#0c0f16',
-          gridLine: 'rgba(255,255,255,0.055)',
-          ghostStroke: 'rgba(255,255,255,0.38)',
-          ghostFill: 'rgba(255,255,255,0.09)',
+          boardBg: '#060910',
+          columnAlt: 'rgba(158, 180, 224, 0.032)',
+          gridLine: 'rgba(180, 204, 245, 0.115)',
+          wallStroke: '#9eb4e0',
+          ghostStroke: 'rgba(255,255,255,0.48)',
+          ghostFill: 'rgba(255,255,255,0.11)',
           colors: {
             I: '#34c6eb', O: '#f2c94c', T: '#b565d9',
             S: '#48c774', Z: '#eb5757', J: '#4a80f0', L: '#f2994a'
@@ -868,9 +881,11 @@
           desc: '致敬經典黑白點陣掌機的橄欖綠液晶質感',
           cost: 160,
           boardBg: '#9bbc0f',
-          gridLine: 'rgba(15, 56, 15, 0.14)',
-          ghostStroke: 'rgba(15, 56, 15, 0.55)',
-          ghostFill: 'rgba(15, 56, 15, 0.12)',
+          columnAlt: 'rgba(15, 56, 15, 0.04)',
+          gridLine: 'rgba(15, 56, 15, 0.20)',
+          wallStroke: '#0f380f',
+          ghostStroke: 'rgba(15, 56, 15, 0.65)',
+          ghostFill: 'rgba(15, 56, 15, 0.14)',
           colors: {
             I: '#306230', O: '#0f380f', T: '#306230',
             S: '#255225', Z: '#0f380f', J: '#1e471e', L: '#306230'
@@ -882,10 +897,12 @@
           name: '紅白機懷舊典藏',
           desc: '象牙白與酒紅金邊的客廳電視黃金年代配色',
           cost: 280,
-          boardBg: '#170a0d',
-          gridLine: 'rgba(255, 224, 160, 0.07)',
-          ghostStroke: 'rgba(255, 212, 112, 0.45)',
-          ghostFill: 'rgba(255, 212, 112, 0.1)',
+          boardBg: '#100608',
+          columnAlt: 'rgba(245, 207, 110, 0.032)',
+          gridLine: 'rgba(255, 224, 160, 0.12)',
+          wallStroke: '#f5cf6e',
+          ghostStroke: 'rgba(255, 212, 112, 0.55)',
+          ghostFill: 'rgba(255, 212, 112, 0.12)',
           colors: {
             I: '#58d4e8', O: '#ffcf4d', T: '#e878b8',
             S: '#63d471', Z: '#f0544f', J: '#5e8cf5', L: '#ff9642'
@@ -896,10 +913,12 @@
           name: '黑金典藏尊榮版',
           desc: '黑曜石盤面搭配暖金寶石方塊，華麗而不刺眼',
           cost: 420,
-          boardBg: '#0c0905',
-          gridLine: 'rgba(255, 211, 99, 0.07)',
-          ghostStroke: 'rgba(255, 211, 99, 0.45)',
-          ghostFill: 'rgba(255, 211, 99, 0.1)',
+          boardBg: '#080603',
+          columnAlt: 'rgba(255, 210, 99, 0.035)',
+          gridLine: 'rgba(255, 211, 99, 0.12)',
+          wallStroke: '#ffd263',
+          ghostStroke: 'rgba(255, 211, 99, 0.55)',
+          ghostFill: 'rgba(255, 211, 99, 0.12)',
           colors: {
             I: '#ffd866', O: '#f5b027', T: '#e09145',
             S: '#7ad489', Z: '#e36459', J: '#6ca8e8', L: '#f7c552'
@@ -2153,7 +2172,15 @@
         ctx.fillStyle = theme.boardBg;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // Classic subtle grid
+        // Subtle alternating vertical column guides for instant alignment readability
+        if (save.settings.grid && theme.columnAlt) {
+          ctx.fillStyle = theme.columnAlt;
+          for (let c = 0; c < COLS; c += 2) {
+            ctx.fillRect(c * CELL, 0, CELL, canvas.height);
+          }
+        }
+
+        // Classic crisp grid
         if (save.settings.grid) {
           ctx.strokeStyle = theme.gridLine;
           ctx.lineWidth = 1;
@@ -2172,11 +2199,12 @@
         }
 
         // Subtle danger line near top (row 3)
-        ctx.strokeStyle = theme.isLcd ? 'rgba(15,56,15,0.22)' : 'rgba(235,87,87,0.22)';
-        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = theme.isLcd ? 'rgba(15,56,15,0.34)' : 'rgba(255,107,107,0.36)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([6, 5]);
         ctx.beginPath();
-        ctx.moveTo(0, 3 * CELL);
-        ctx.lineTo(canvas.width, 3 * CELL);
+        ctx.moveTo(0, 3 * CELL + 0.5);
+        ctx.lineTo(canvas.width, 3 * CELL + 0.5);
         ctx.stroke();
         ctx.setLineDash([]);
 
@@ -2228,6 +2256,11 @@
           ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
         }
         ctx.globalAlpha = 1;
+
+        // High-contrast crisp playfield wall border (unmistakable edge vs outside)
+        ctx.strokeStyle = theme.wallStroke || '#9eb4e0';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(1.5, 1.5, canvas.width - 3, canvas.height - 3);
       }
 
       function drawMiniPiece(targetCtx, type, cx, cy, cellSize) {
