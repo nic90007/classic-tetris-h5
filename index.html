@@ -1,0 +1,2819 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>經典俄羅斯方塊 · 懷舊升級版</title>
+  <meta name="description" content="傳統經典風格 H5 俄羅斯方塊，操作輕鬆、手感順滑，內含升級三選一、永久強化工坊、黃金方塊、技能道具、寶箱任務與多款經典懷舊主機皮膚。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e2029'/%3E%3Crect x='11' y='4' width='10' height='10' fill='%23f5b942' stroke='%23fff' stroke-opacity='0.4'/%3E%3Crect x='4' y='16' width='10' height='10' fill='%23e04f4f' stroke='%23fff' stroke-opacity='0.4'/%3E%3Crect x='18' y='16' width='10' height='10' fill='%234696e6' stroke='%23fff' stroke-opacity='0.4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./tailwind.css" />
+  <style>
+    :root {
+      --background: #12151e;
+      --foreground: #f3f1e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      overscroll-behavior: none;
+      background: radial-gradient(circle at 50% 0%, #1e2333 0%, #12151e 72%);
+    }
+
+    .font-digital {
+      font-family: 'Courier New', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    /* ==================== CLASSIC CONSOLE THEMES ==================== */
+    .console-shell {
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+    }
+
+    /* Theme 1: Classic Arcade (經典街機) */
+    .theme-arcade {
+      --shell-bg: linear-gradient(160deg, #2b2d38 0%, #1e2029 60%, #171922 100%);
+      --shell-border-hi: #4b4f63;
+      --shell-border-lo: #0f1016;
+      --panel-bg: #161821;
+      --panel-inset: #10121a;
+      --panel-border: #383c4e;
+      --accent-gold: #f5b942;
+      --accent-gold-dark: #b87c14;
+      --accent-red: #e04f4f;
+      --accent-green: #45c476;
+      --accent-blue: #4696e6;
+      --text-main: #f3f1e8;
+      --text-sub: #a6aab9;
+      --lcd-bg: #0c1017;
+      --lcd-text: #f7d36f;
+      --btn-bg: linear-gradient(180deg, #3c4052 0%, #2a2d3a 100%);
+      --btn-border: #555a70;
+      --btn-shadow: #0d0e14;
+    }
+
+    /* Theme 2: Classic 1989 Handheld LCD (懷舊掌機綠幕) */
+    .theme-handheld {
+      --shell-bg: linear-gradient(165deg, #d7d4c8 0%, #c4c0b2 65%, #b2ae9e 100%);
+      --shell-border-hi: #eceae0;
+      --shell-border-lo: #858173;
+      --panel-bg: #9ca86f;
+      --panel-inset: #8b9a5b;
+      --panel-border: #5c6838;
+      --accent-gold: #424f1e;
+      --accent-gold-dark: #28320f;
+      --accent-red: #9b2242;
+      --accent-green: #2c4a1d;
+      --accent-blue: #293e5c;
+      --text-main: #1f2912;
+      --text-sub: #424e2b;
+      --lcd-bg: #8f9e5e;
+      --lcd-text: #16210a;
+      --btn-bg: linear-gradient(180deg, #52555e 0%, #373940 100%);
+      --btn-border: #6f737e;
+      --btn-shadow: #1e2024;
+    }
+
+    /* Theme 3: Retro Famicom (紅白機經典) */
+    .theme-famicom {
+      --shell-bg: linear-gradient(160deg, #f3ede0 0%, #e4dac5 60%, #d5c7ab 100%);
+      --shell-border-hi: #fffcf5;
+      --shell-border-lo: #9c8c70;
+      --panel-bg: #8c1d24;
+      --panel-inset: #641117;
+      --panel-border: #c59b47;
+      --accent-gold: #e8b84b;
+      --accent-gold-dark: #9c6e18;
+      --accent-red: #b9242d;
+      --accent-green: #38a169;
+      --accent-blue: #3182ce;
+      --text-main: #fff9ec;
+      --text-sub: #e8cfb2;
+      --lcd-bg: #240c0f;
+      --lcd-text: #ffd470;
+      --btn-bg: linear-gradient(180deg, #9c2028 0%, #731319 100%);
+      --btn-border: #c75159;
+      --btn-shadow: #3d090d;
+    }
+
+    /* Theme 4: Imperial Gold (鎏金典藏) */
+    .theme-gold {
+      --shell-bg: linear-gradient(160deg, #2c2418 0%, #1d170f 60%, #14100a 100%);
+      --shell-border-hi: #b58d42;
+      --shell-border-lo: #0a0805;
+      --panel-bg: #19130b;
+      --panel-inset: #100c06;
+      --panel-border: #8a692b;
+      --accent-gold: #ffd363;
+      --accent-gold-dark: #a6781b;
+      --accent-red: #e05246;
+      --accent-green: #58c97a;
+      --accent-blue: #58a6e8;
+      --text-main: #fff5d9;
+      --text-sub: #c7b183;
+      --lcd-bg: #0c0905;
+      --lcd-text: #ffd975;
+      --btn-bg: linear-gradient(180deg, #523e1c 0%, #362810 100%);
+      --btn-border: #997430;
+      --btn-shadow: #0d0904;
+    }
+
+    .retro-shell {
+      background: var(--shell-bg);
+      border-top: 3px solid var(--shell-border-hi);
+      border-left: 3px solid var(--shell-border-hi);
+      border-right: 3px solid var(--shell-border-lo);
+      border-bottom: 4px solid var(--shell-border-lo);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+      color: var(--text-main);
+    }
+
+    .retro-panel {
+      background: var(--panel-bg);
+      border: 2px solid var(--panel-border);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .retro-lcd {
+      background: var(--lcd-bg);
+      color: var(--lcd-text);
+      border: 2px solid var(--panel-border);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+    }
+
+    .retro-btn {
+      background: var(--btn-bg);
+      border: 1.5px solid var(--btn-border);
+      box-shadow: 0 3px 0 var(--btn-shadow), inset 0 1px 0 rgba(255,255,255,0.2);
+      color: #f8f6f0;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.12s ease;
+      cursor: pointer;
+    }
+    .retro-btn:hover:not(:disabled) {
+      filter: brightness(1.09);
+    }
+    .retro-btn:active:not(:disabled), .retro-btn.is-pressed {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--btn-shadow), inset 0 1px 2px rgba(0,0,0,0.35);
+    }
+    .retro-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .retro-btn-gold {
+      background: linear-gradient(180deg, #f7c954 0%, #d4941e 100%);
+      border: 1.5px solid #ffe494;
+      box-shadow: 0 3px 0 #7a5108, inset 0 1px 0 rgba(255,255,255,0.4);
+      color: #241603;
+      font-weight: 700;
+    }
+    .retro-btn-red {
+      background: linear-gradient(180deg, #e85d5d 0%, #b52b2b 100%);
+      border: 1.5px solid #f79696;
+      box-shadow: 0 4px 0 #661212, inset 0 1px 0 rgba(255,255,255,0.3);
+      color: #fff;
+      font-weight: 700;
+    }
+    .retro-btn-blue {
+      background: linear-gradient(180deg, #4b9ae8 0%, #2468b5 100%);
+      border: 1.5px solid #8ac2f7;
+      box-shadow: 0 4px 0 #123a6b, inset 0 1px 0 rgba(255,255,255,0.3);
+      color: #fff;
+      font-weight: 700;
+    }
+    .retro-btn-green {
+      background: linear-gradient(180deg, #4ec97d 0%, #288c4e 100%);
+      border: 1.5px solid #8ae6ac;
+      box-shadow: 0 3px 0 #144d2a, inset 0 1px 0 rgba(255,255,255,0.3);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Board frame with subtle CRT/bevel feel */
+    .board-bezel {
+      background: var(--panel-inset);
+      border: 3px solid var(--panel-border);
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
+    .board-bezel.fever-active {
+      border-color: #f7c948;
+      box-shadow: 0 0 18px rgba(247, 201, 72, 0.55), inset 0 0 12px rgba(247, 201, 72, 0.35);
+    }
+
+    /* Single-screen H5 & Desktop playfield sizing */
+    .board-stage {
+      height: min(440px, calc(100dvh - 335px));
+      min-height: 280px;
+      aspect-ratio: 1 / 2;
+      width: auto;
+      max-width: 100%;
+    }
+    @media (min-width: 768px) {
+      .board-stage {
+        height: min(540px, calc(100vh - 150px));
+        min-height: 400px;
+      }
+    }
+
+    /* Classic tactile D-pad & action buttons */
+    .touch-pad-btn {
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .theme-handheld .header-title-text {
+      color: #242a18;
+    }
+    .theme-famicom .header-title-text {
+      color: #7d151c;
+    }
+    .theme-famicom .sub-muted {
+      color: #5e4c38;
+    }
+    .theme-handheld .sub-muted {
+      color: #464c3a;
+    }
+
+    /* Subtle animations */
+    @keyframes popIn {
+      0% { transform: scale(0.88); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translate(-50%, 0) scale(0.9); opacity: 1; }
+      100% { transform: translate(-50%, -44px) scale(1.08); opacity: 0; }
+    }
+    .toast-float {
+      animation: floatUp 1.15s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes chestBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .chest-ready {
+      animation: chestBounce 1s ease-in-out infinite;
+    }
+
+    /* Custom subtle scrollbar inside modals */
+    .modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-scroll::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.15);
+      border-radius: 3px;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.22);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-[100dvh] flex flex-col items-center justify-center p-1.5 sm:p-3">
+
+  <!-- Main Classic Console Wrapper -->
+  <main id="consoleRoot" class="console-shell theme-arcade retro-shell w-full max-w-[820px] rounded-2xl p-2 sm:p-3.5 flex flex-col gap-1.5 sm:gap-2.5">
+
+    <!-- Top Classic Console Header -->
+    <header class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 pb-1.5 sm:pb-2 border-b border-[var(--panel-border)]">
+      <div class="flex items-center gap-2 min-w-0">
+        <!-- Classic Mini Brick Emblem -->
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg retro-panel flex items-center justify-center shrink-0 p-1" aria-hidden="true">
+          <div class="grid grid-cols-3 gap-[2px] w-full h-full">
+            <div></div><div class="bg-[#f5b942] border border-white/40 rounded-[1px]"></div><div></div>
+            <div class="bg-[#e04f4f] border border-white/40 rounded-[1px]"></div><div class="bg-[#f5b942] border border-white/40 rounded-[1px]"></div><div class="bg-[#4696e6] border border-white/40 rounded-[1px]"></div>
+            <div class="bg-[#e04f4f] border border-white/40 rounded-[1px]"></div><div class="bg-[#45c476] border border-white/40 rounded-[1px]"></div><div class="bg-[#4696e6] border border-white/40 rounded-[1px]"></div>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <h1 class="header-title-text text-sm sm:text-lg font-extrabold tracking-wider leading-tight truncate">經典俄羅斯方塊</h1>
+            <span id="rankBadge" class="text-xs px-1.5 py-0.5 rounded bg-[#f5b942]/20 border border-[#f5b942]/60 text-[#f5b942] font-bold whitespace-nowrap">Lv.1 新手</span>
+          </div>
+          <p class="hidden sm:block sub-muted text-xs opacity-80 truncate">懷舊經典 · 輕鬆手感 · 升級獎勵版</p>
+        </div>
+      </div>
+
+      <!-- Top Resource & Navigation Controls -->
+      <div class="flex items-center flex-wrap gap-1 sm:gap-1.5">
+        <!-- Coins Pill -->
+        <div class="retro-lcd px-2 py-1 rounded-lg flex items-center gap-1 text-xs font-digital font-bold" title="金幣（可用於升級工坊與解鎖主題）">
+          <span class="text-[#ffd24c]">●</span>
+          <span id="coinDisplay">0</span>
+          <span class="hidden sm:inline text-xs opacity-80 font-sans">金幣</span>
+        </div>
+
+        <!-- Shop / Upgrades Button -->
+        <button id="btnOpenUpgrades" type="button" class="retro-btn px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 relative">
+          <span>升級</span>
+          <span class="hidden sm:inline">工坊</span>
+          <span id="upgradeDot" class="hidden w-2 h-2 rounded-full bg-[#45c476] absolute -top-0.5 -right-0.5"></span>
+        </button>
+
+        <!-- Rewards & Missions Button -->
+        <button id="btnOpenRewards" type="button" class="retro-btn retro-btn-gold px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-xs flex items-center gap-1 relative">
+          <span>獎勵</span>
+          <span class="hidden sm:inline">任務</span>
+          <span id="rewardBadge" class="hidden min-w-[16px] h-4 px-1 rounded-full bg-[#e04f4f] text-white text-[11px] leading-4 text-center font-bold">1</span>
+        </button>
+
+        <!-- Themes / Settings Button -->
+        <button id="btnOpenSettings" type="button" class="retro-btn px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-xs font-bold" title="外觀與設定">
+          外觀
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="btnToggleSound" type="button" class="retro-btn px-2 py-1 sm:py-1.5 rounded-lg text-xs font-bold" title="開關音效與配樂">
+          音效:開
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Compact Top HUD (Visible below md) -->
+    <section class="grid grid-cols-4 gap-1 md:hidden">
+      <div class="retro-panel rounded-lg py-1 px-1 flex flex-col items-center justify-center">
+        <span class="text-xs opacity-75 leading-none">暫存</span>
+        <canvas id="holdCanvasMobile" width="54" height="32" class="mt-0.5"></canvas>
+      </div>
+      <div class="retro-lcd rounded-lg py-1 px-1 flex flex-col items-center justify-center">
+        <span class="text-xs opacity-75 leading-none">分數</span>
+        <span id="scoreMobile" class="font-digital font-bold text-sm leading-tight mt-0.5">0</span>
+      </div>
+      <div class="retro-lcd rounded-lg py-1 px-1 flex flex-col items-center justify-center">
+        <span class="text-xs opacity-75 leading-none">等級 / 行</span>
+        <span id="levelLinesMobile" class="font-digital font-bold text-xs leading-tight mt-0.5">L1 · 0行</span>
+      </div>
+      <div class="retro-panel rounded-lg py-1 px-1 flex flex-col items-center justify-center">
+        <span class="text-xs opacity-75 leading-none">下一個</span>
+        <canvas id="nextCanvasMobile" width="54" height="32" class="mt-0.5"></canvas>
+      </div>
+    </section>
+
+    <!-- Main 3-Column Classic Arcade Body -->
+    <section class="grid grid-cols-1 md:grid-cols-[195px_minmax(0,1fr)_195px] gap-2.5 sm:gap-3 items-start">
+
+      <!-- LEFT COLUMN (Desktop): Hold + Active Perks + Power-Ups -->
+      <aside class="hidden md:flex flex-col gap-2.5">
+        <!-- HOLD Slot -->
+        <div class="retro-panel rounded-xl p-2.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold tracking-wider uppercase opacity-85">暫存 HOLD</span>
+            <span class="text-xs opacity-65 font-digital">[C]</span>
+          </div>
+          <div class="retro-lcd rounded-lg h-[76px] flex items-center justify-center cursor-pointer" id="holdBoxDesktop" title="點擊或按 C 鍵暫存/交換方塊">
+            <canvas id="holdCanvasDesktop" width="120" height="68"></canvas>
+          </div>
+        </div>
+
+        <!-- Classic Power-up Skills -->
+        <div class="retro-panel rounded-xl p-2.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold tracking-wider opacity-85">經典道具技能</span>
+            <span class="text-xs opacity-65 font-digital">[1-3]</span>
+          </div>
+
+          <button id="skillBombDesktop" type="button" class="retro-btn rounded-lg p-2 text-left flex items-center justify-between gap-1.5">
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">1. 消底炸彈</div>
+              <div class="text-xs opacity-75 truncate">消除最底 2 行</div>
+            </div>
+            <span id="countBombDesktop" class="font-digital text-xs px-1.5 py-0.5 rounded bg-black/35 text-[#ffd24c] font-bold">x2</span>
+          </button>
+
+          <button id="skillMagicIDesktop" type="button" class="retro-btn rounded-lg p-2 text-left flex items-center justify-between gap-1.5">
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">2. 天降長條</div>
+              <div class="text-xs opacity-75 truncate">變成經典長條 I</div>
+            </div>
+            <span id="countMagicIDesktop" class="font-digital text-xs px-1.5 py-0.5 rounded bg-black/35 text-[#67d5f5] font-bold">x2</span>
+          </button>
+
+          <button id="skillSlowDesktop" type="button" class="retro-btn rounded-lg p-2 text-left flex items-center justify-between gap-1.5">
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">3. 時光緩流</div>
+              <div class="text-xs opacity-75 truncate">減速並雙倍積分</div>
+            </div>
+            <span id="countSlowDesktop" class="font-digital text-xs px-1.5 py-0.5 rounded bg-black/35 text-[#88eb9f] font-bold">x1</span>
+          </button>
+
+          <!-- Safety Shield indicator -->
+          <div class="mt-0.5 pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="opacity-85">容錯護盾（觸頂自動清層）</span>
+            <span id="shieldCountDesktop" class="font-digital font-bold text-[#67d5f5]">x1</span>
+          </div>
+        </div>
+
+        <!-- Treasure Chest & Current Run Blessings -->
+        <div class="retro-panel rounded-xl p-2.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold opacity-85">消行寶箱</span>
+            <span id="chestProgressText" class="text-xs font-digital opacity-80">0 / 10 行</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-black/45 overflow-hidden border border-white/10">
+            <div id="chestProgressBar" class="h-full bg-gradient-to-r from-[#d4941e] to-[#ffd966] transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <button id="btnOpenChestDesktop" type="button" class="retro-btn retro-btn-gold w-full py-1.5 rounded-lg text-xs hidden">
+            開啟獎勵寶箱 (<span id="chestReadyCountDesktop">0</span>)
+          </button>
+
+          <div class="pt-1.5 border-t border-white/10">
+            <div class="text-xs font-bold opacity-85 mb-1">本局升級祝福</div>
+            <div id="runPerksList" class="flex flex-wrap gap-1 text-xs">
+              <span class="opacity-65">升級時可三選一強化</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER COLUMN: Classic 10x20 Playfield -->
+      <div class="flex flex-col items-center w-full">
+        <!-- Fever & Status Bar -->
+        <div class="w-full max-w-[330px] mb-1.5 flex items-center gap-2">
+          <div class="flex-1">
+            <div class="flex items-center justify-between text-xs mb-0.5">
+              <span id="feverLabel" class="font-bold opacity-90">狂熱槽 FEVER</span>
+              <span id="statusTag" class="font-digital font-bold text-[#ffd24c]">輕鬆模式</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-black/45 overflow-hidden border border-white/15">
+              <div id="feverBar" class="h-full bg-gradient-to-r from-[#e08b26] via-[#f5c842] to-[#fff099] transition-all duration-200" style="width: 0%"></div>
+            </div>
+          </div>
+          <button id="btnPause" type="button" class="retro-btn px-2.5 py-1.5 rounded-lg text-xs font-bold shrink-0">
+            暫停
+          </button>
+        </div>
+
+        <!-- Playfield Canvas Container -->
+        <div id="boardBezel" class="board-bezel rounded-xl p-1 sm:p-1.5 inline-flex items-center justify-center">
+          <div class="relative board-stage">
+            <canvas id="gameCanvas" width="300" height="600" class="w-full h-full block rounded-md"></canvas>
+
+            <!-- Floating Toast Feedback Layer -->
+            <div id="floatingLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+            <!-- Start / Pause / Game Over Overlay -->
+            <div id="gameOverlay" class="absolute inset-0 bg-black/72 backdrop-blur-[2px] rounded-md flex flex-col items-center justify-center p-3 text-center z-10">
+              <div id="overlayBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#f5b942]/20 border border-[#f5b942] text-[#ffd966] mb-1.5">
+                傳統經典 · 溫和難度
+              </div>
+              <h2 id="overlayTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-wider mb-1">俄羅斯方塊</h2>
+              <p id="overlayDesc" class="text-xs text-white/80 leading-relaxed max-w-[220px] mb-3">
+                輕鬆落速與貼心落地緩衝，每升一級可「三選一」獲得強大祝福，消除黃金方塊贏取豐厚金幣！
+              </p>
+
+              <!-- Mode Selector on Start -->
+              <div id="modeSelector" class="grid grid-cols-2 gap-1.5 w-full max-w-[215px] mb-3">
+                <button type="button" data-mode="classic" class="mode-opt retro-btn retro-btn-gold py-1.5 px-2 rounded-lg text-xs">
+                  經典輕鬆
+                </button>
+                <button type="button" data-mode="zen" class="mode-opt retro-btn py-1.5 px-2 rounded-lg text-xs">
+                  禪意慢速
+                </button>
+              </div>
+
+              <!-- Summary Stats (visible on Game Over) -->
+              <div id="gameOverSummary" class="hidden w-full max-w-[215px] retro-lcd rounded-lg p-2 mb-2.5 text-left text-xs space-y-1">
+                <div class="flex justify-between"><span>本局分數</span><strong id="goScore" class="font-digital">0</strong></div>
+                <div class="flex justify-between"><span>消除行數</span><strong id="goLines" class="font-digital">0</strong></div>
+                <div class="flex justify-between"><span>最高連擊</span><strong id="goCombo" class="font-digital">0</strong></div>
+                <div class="flex justify-between text-[#ffd24c]"><span>獲得金幣</span><strong id="goCoins" class="font-digital">+0</strong></div>
+              </div>
+
+              <button id="btnStartGame" type="button" class="retro-btn retro-btn-green w-full max-w-[195px] py-2 rounded-xl text-sm tracking-wider">
+                開始遊戲
+              </button>
+              <button id="btnRestartGame" type="button" class="hidden retro-btn w-full max-w-[195px] py-1.5 mt-1.5 rounded-xl text-xs font-bold">
+                重新開始一局
+              </button>
+
+              <!-- Quick Daily Gift Banner inside Start Overlay -->
+              <button id="btnDailyQuick" type="button" class="hidden mt-2.5 px-2.5 py-1.5 rounded-lg bg-[#f5b942]/20 border border-[#f5b942] text-[#ffd966] text-xs font-bold hover:bg-[#f5b942]/30 transition">
+                領取今日歡迎禮包 (+120 金幣 +1 炸彈)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Quick Skill & Chest Strip (Visible below md) -->
+        <div class="w-full max-w-[340px] mt-1.5 flex items-center justify-between gap-1 md:hidden">
+          <button id="skillBombMobile" type="button" class="retro-btn flex-1 py-1 px-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1">
+            <span>炸彈</span><span id="countBombMobile" class="font-digital text-[#ffd24c]">x2</span>
+          </button>
+          <button id="skillMagicIMobile" type="button" class="retro-btn flex-1 py-1 px-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1">
+            <span>長條</span><span id="countMagicIMobile" class="font-digital text-[#67d5f5]">x2</span>
+          </button>
+          <button id="skillSlowMobile" type="button" class="retro-btn flex-1 py-1 px-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1">
+            <span>緩流</span><span id="countSlowMobile" class="font-digital text-[#88eb9f]">x1</span>
+          </button>
+          <button id="btnOpenChestMobile" type="button" class="retro-btn retro-btn-gold py-1 px-2 rounded-lg text-xs hidden">
+            寶箱(<span id="chestReadyCountMobile">0</span>)
+          </button>
+        </div>
+
+        <!-- Classic Handheld H5 Touch Controls (Compact single-screen fit on mobile) -->
+        <div class="w-full max-w-[340px] mt-1.5 pt-1.5 border-t border-[var(--panel-border)] flex items-center justify-between gap-2 md:hidden">
+          <!-- Left Tactile D-Pad -->
+          <div class="grid grid-cols-3 gap-1 w-[144px]">
+            <div></div>
+            <button id="touchRotateAlt" type="button" class="touch-pad-btn retro-btn h-10 rounded-lg text-base" aria-label="旋轉">↻</button>
+            <div></div>
+            <button id="touchLeft" type="button" class="touch-pad-btn retro-btn h-10 rounded-lg text-base" aria-label="向左">◀</button>
+            <button id="touchDown" type="button" class="touch-pad-btn retro-btn h-10 rounded-lg text-base" aria-label="加速下落">▼</button>
+            <button id="touchRight" type="button" class="touch-pad-btn retro-btn h-10 rounded-lg text-base" aria-label="向右">▶</button>
+          </div>
+
+          <!-- Right Classic Arcade A/B & Hold -->
+          <div class="flex flex-col items-end gap-1.5">
+            <button id="touchHold" type="button" class="touch-pad-btn retro-btn px-3 py-0.5 rounded-full text-xs">
+              暫存 HOLD
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="touchHardDrop" type="button" class="touch-pad-btn retro-btn retro-btn-blue w-13 h-13 rounded-full text-xs flex-col leading-tight" style="width:52px;height:52px;">
+                <span class="text-sm">⤓</span>
+                <span>落底</span>
+              </button>
+              <button id="touchRotate" type="button" class="touch-pad-btn retro-btn retro-btn-red w-13 h-13 rounded-full text-xs flex-col leading-tight" style="width:52px;height:52px;">
+                <span class="text-sm">↻</span>
+                <span>旋轉</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (Desktop): Next Queue + Classic LCD Scoreboard + Controls Guide -->
+      <aside class="hidden md:flex flex-col gap-2.5">
+        <!-- NEXT Queue -->
+        <div class="retro-panel rounded-xl p-2.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold tracking-wider uppercase opacity-85">下一個 NEXT</span>
+            <span id="previewLevelTag" class="text-xs opacity-70">預覽 2 個</span>
+          </div>
+          <div class="retro-lcd rounded-lg p-2 flex flex-col items-center justify-center min-h-[136px]">
+            <canvas id="nextCanvasDesktop" width="120" height="160"></canvas>
+          </div>
+        </div>
+
+        <!-- Classic LCD Scoreboard -->
+        <div class="retro-panel rounded-xl p-2.5 flex flex-col gap-2">
+          <div class="retro-lcd rounded-lg px-2.5 py-2">
+            <div class="text-xs opacity-70">分數 SCORE</div>
+            <div id="scoreDesktop" class="font-digital text-xl font-bold tracking-wider">0</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <div class="retro-lcd rounded-lg px-2 py-1.5">
+              <div class="text-xs opacity-70">最高分</div>
+              <div id="bestDesktop" class="font-digital text-sm font-bold">0</div>
+            </div>
+            <div class="retro-lcd rounded-lg px-2 py-1.5">
+              <div class="text-xs opacity-70">等級</div>
+              <div id="levelDesktop" class="font-digital text-sm font-bold">Lv.1</div>
+            </div>
+            <div class="retro-lcd rounded-lg px-2 py-1.5">
+              <div class="text-xs opacity-70">消行數</div>
+              <div id="linesDesktop" class="font-digital text-sm font-bold">0</div>
+            </div>
+            <div class="retro-lcd rounded-lg px-2 py-1.5">
+              <div class="text-xs opacity-70">連擊</div>
+              <div id="comboDesktop" class="font-digital text-sm font-bold">0</div>
+            </div>
+          </div>
+
+          <!-- Next Level Progress -->
+          <div>
+            <div class="flex justify-between text-xs opacity-80 mb-0.5">
+              <span>升級進度</span>
+              <span id="nextLvLinesText" class="font-digital">0 / 6 行</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-black/45 overflow-hidden border border-white/10">
+              <div id="nextLvBar" class="h-full bg-[#45c476] transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Classic Keyboard Guide -->
+        <div class="retro-panel rounded-xl p-2.5 text-xs space-y-1 opacity-90">
+          <div class="font-bold pb-1 border-b border-white/10">經典鍵盤操作</div>
+          <div class="flex justify-between"><span class="opacity-75">左右移動</span><span class="font-digital">← / →</span></div>
+          <div class="flex justify-between"><span class="opacity-75">旋轉方塊</span><span class="font-digital">↑ / Z</span></div>
+          <div class="flex justify-between"><span class="opacity-75">加速 / 落底</span><span class="font-digital">↓ / Space</span></div>
+          <div class="flex justify-between"><span class="opacity-75">暫存交換</span><span class="font-digital">C / Shift</span></div>
+          <div class="flex justify-between"><span class="opacity-75">施放道具</span><span class="font-digital">1 / 2 / 3</span></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL 1: IN-RUN LEVEL UP 3-CHOICE BLESSING ==================== -->
+  <div id="levelUpModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="retro-shell theme-arcade w-full max-w-[540px] rounded-2xl p-4 sm:p-5 animate-pop">
+      <div class="text-center mb-3">
+        <div class="inline-block px-3 py-0.5 rounded-full bg-[#f5b942]/20 border border-[#f5b942] text-[#ffd966] text-xs font-bold mb-1">
+          LEVEL UP · 等級提升！
+        </div>
+        <h3 id="levelUpHeading" class="text-xl font-extrabold text-white">恭喜升至 Lv.2 — 選擇一項升級祝福</h3>
+        <p class="text-xs text-white/75 mt-0.5">每次升級都能挑選專屬強化，讓消除更爽快！</p>
+      </div>
+      <div id="levelUpCards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: PERMANENT UPGRADE WORKSHOP ==================== -->
+  <div id="upgradesModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="retro-shell theme-arcade w-full max-w-[560px] max-h-[86vh] rounded-2xl p-4 flex flex-col animate-pop">
+      <div class="flex items-center justify-between pb-2.5 border-b border-white/15">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">永久升級工坊 & 道具補給</h3>
+          <p class="text-xs text-white/70">所有永久升級會自動保存，讓往後每一局都更加輕鬆有趣</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="retro-lcd px-2.5 py-1 rounded-lg text-xs font-digital font-bold">
+            ● <span id="shopCoinDisplay">0</span>
+          </div>
+          <button type="button" data-close="upgradesModal" class="retro-btn px-2.5 py-1 rounded-lg text-xs font-bold">關閉</button>
+        </div>
+      </div>
+
+      <!-- Shop Tabs -->
+      <div class="flex gap-2 my-2.5">
+        <button type="button" id="tabPermUpgrades" class="retro-btn retro-btn-gold flex-1 py-1.5 rounded-lg text-xs">永久能力強化</button>
+        <button type="button" id="tabItemSupply" class="retro-btn flex-1 py-1.5 rounded-lg text-xs">經典道具補給</button>
+      </div>
+
+      <div id="shopContent" class="modal-scroll overflow-y-auto space-y-2 pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: REWARDS, MISSIONS & ACHIEVEMENTS ==================== -->
+  <div id="rewardsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="retro-shell theme-arcade w-full max-w-[560px] max-h-[86vh] rounded-2xl p-4 flex flex-col animate-pop">
+      <div class="flex items-center justify-between pb-2.5 border-b border-white/15">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">獎勵中心 · 任務與成就勳章</h3>
+          <p class="text-xs text-white/70">完成簡單目標領取海量金幣、道具與稀有主機皮膚</p>
+        </div>
+        <button type="button" data-close="rewardsModal" class="retro-btn px-2.5 py-1 rounded-lg text-xs font-bold">關閉</button>
+      </div>
+
+      <!-- Daily & Chest Quick Banner -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 my-2.5">
+        <div class="retro-panel rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-[#ffd966]">每日簽到禮包</div>
+            <div class="text-xs opacity-75">+120 金幣 + 1 炸彈</div>
+          </div>
+          <button id="btnClaimDaily" type="button" class="retro-btn retro-btn-gold px-3 py-1.5 rounded-lg text-xs shrink-0">領取</button>
+        </div>
+        <div class="retro-panel rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-[#8ae6ac]">循環消行寶箱</div>
+            <div id="modalChestDesc" class="text-xs opacity-75">可開啟：0 個</div>
+          </div>
+          <button id="btnClaimChestModal" type="button" class="retro-btn retro-btn-green px-3 py-1.5 rounded-lg text-xs shrink-0">開啟寶箱</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex gap-2 mb-2.5">
+        <button type="button" id="tabMissions" class="retro-btn retro-btn-gold flex-1 py-1.5 rounded-lg text-xs">趣味任務</button>
+        <button type="button" id="tabAchievements" class="retro-btn flex-1 py-1.5 rounded-lg text-xs">經典成就 (<span id="achCountBadge">0/8</span>)</button>
+      </div>
+
+      <div id="rewardsContent" class="modal-scroll overflow-y-auto space-y-2 pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: CLASSIC THEMES & SETTINGS ==================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="retro-shell theme-arcade w-full max-w-[480px] max-h-[86vh] rounded-2xl p-4 flex flex-col animate-pop">
+      <div class="flex items-center justify-between pb-2.5 border-b border-white/15">
+        <h3 class="text-lg font-extrabold text-white">經典機身外觀 & 遊戲設定</h3>
+        <button type="button" data-close="settingsModal" class="retro-btn px-2.5 py-1 rounded-lg text-xs font-bold">關閉</button>
+      </div>
+
+      <div class="modal-scroll overflow-y-auto space-y-3 py-3 pr-1">
+        <!-- Theme Selector -->
+        <div>
+          <div class="text-xs font-bold opacity-85 mb-2">經典懷舊主題（可透過金幣或成就解鎖）</div>
+          <div id="themeList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Audio & Visual Options -->
+        <div class="retro-panel rounded-xl p-3 space-y-2.5">
+          <div class="text-xs font-bold opacity-85">手感與視聽偏好</div>
+          <label class="flex items-center justify-between text-xs cursor-pointer">
+            <span>8-bit 經典按鈕與消行音效</span>
+            <input id="optSfx" type="checkbox" class="w-4 h-4 accent-[#f5b942]" />
+          </label>
+          <label class="flex items-center justify-between text-xs cursor-pointer">
+            <span>懷舊經典俄羅斯方塊背景音樂 (BGM)</span>
+            <input id="optBgm" type="checkbox" class="w-4 h-4 accent-[#f5b942]" />
+          </label>
+          <label class="flex items-center justify-between text-xs cursor-pointer">
+            <span>顯示落點輔助陰影（推薦開啟）</span>
+            <input id="optGhost" type="checkbox" class="w-4 h-4 accent-[#f5b942]" />
+          </label>
+          <label class="flex items-center justify-between text-xs cursor-pointer">
+            <span>顯示背景經典方格線</span>
+            <input id="optGrid" type="checkbox" class="w-4 h-4 accent-[#f5b942]" />
+          </label>
+        </div>
+
+        <!-- Lifetime Career Stats -->
+        <div class="retro-panel rounded-xl p-3 text-xs space-y-1">
+          <div class="font-bold opacity-85 mb-1">個人生涯紀錄</div>
+          <div class="grid grid-cols-2 gap-1.5 opacity-90">
+            <div>最高分：<strong id="statBest" class="font-digital text-[#ffd24c]">0</strong></div>
+            <div>累計消行：<strong id="statLines" class="font-digital text-[#ffd24c]">0</strong></div>
+            <div>累計四消：<strong id="statTetris" class="font-digital text-[#ffd24c]">0</strong></div>
+            <div>遊玩局數：<strong id="statGames" class="font-digital text-[#ffd24c]">0</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: CHEST REWARD POPUP ==================== -->
+  <div id="chestPopupModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="retro-shell theme-arcade w-full max-w-[340px] rounded-2xl p-5 text-center animate-pop">
+      <div class="text-4xl mb-2">🎁</div>
+      <h3 class="text-lg font-extrabold text-[#ffd966] mb-1">開啟獎勵寶箱！</h3>
+      <p id="chestRewardText" class="text-sm text-white leading-relaxed my-3"></p>
+      <button type="button" data-close="chestPopupModal" class="retro-btn retro-btn-gold w-full py-2 rounded-xl text-sm">
+        開心收下
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ==========================================================================
+         1. CONSTANTS, TETROMINOES, SRS KICKS & THEME PALETTES
+         ========================================================================== */
+      const COLS = 10;
+      const ROWS = 20;
+      const CELL = 30;
+      const STORAGE_KEY = 'classic_tetris_deluxe_v1';
+
+      const PIECE_KEYS = ['I', 'O', 'T', 'S', 'Z', 'J', 'L'];
+
+      const SHAPES = {
+        I: [
+          [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],
+          [[0,0,1,0],[0,0,1,0],[0,0,1,0],[0,0,1,0]],
+          [[0,0,0,0],[0,0,0,0],[1,1,1,1],[0,0,0,0]],
+          [[0,1,0,0],[0,1,0,0],[0,1,0,0],[0,1,0,0]]
+        ],
+        O: [
+          [[1,1],[1,1]],
+          [[1,1],[1,1]],
+          [[1,1],[1,1]],
+          [[1,1],[1,1]]
+        ],
+        T: [
+          [[0,1,0],[1,1,1],[0,0,0]],
+          [[0,1,0],[0,1,1],[0,1,0]],
+          [[0,0,0],[1,1,1],[0,1,0]],
+          [[0,1,0],[1,1,0],[0,1,0]]
+        ],
+        S: [
+          [[0,1,1],[1,1,0],[0,0,0]],
+          [[0,1,0],[0,1,1],[0,0,1]],
+          [[0,0,0],[0,1,1],[1,1,0]],
+          [[1,0,0],[1,1,0],[0,1,0]]
+        ],
+        Z: [
+          [[1,1,0],[0,1,1],[0,0,0]],
+          [[0,0,1],[0,1,1],[0,1,0]],
+          [[0,0,0],[1,1,0],[0,1,1]],
+          [[0,1,0],[1,1,0],[1,0,0]]
+        ],
+        J: [
+          [[1,0,0],[1,1,1],[0,0,0]],
+          [[0,1,1],[0,1,0],[0,1,0]],
+          [[0,0,0],[1,1,1],[0,0,1]],
+          [[0,1,0],[0,1,0],[1,1,0]]
+        ],
+        L: [
+          [[0,0,1],[1,1,1],[0,0,0]],
+          [[0,1,0],[0,1,0],[0,1,1]],
+          [[0,0,0],[1,1,1],[1,0,0]],
+          [[1,1,0],[0,1,0],[0,1,0]]
+        ]
+      };
+
+      // SRS Wall Kick offsets (dx, dy where +y is down)
+      const KICKS_JLSTZ = {
+        '0>1': [[0,0],[-1,0],[-1,-1],[0,2],[-1,2]],
+        '1>0': [[0,0],[1,0],[1,1],[0,-2],[1,-2]],
+        '1>2': [[0,0],[1,0],[1,1],[0,-2],[1,-2]],
+        '2>1': [[0,0],[-1,0],[-1,-1],[0,2],[-1,2]],
+        '2>3': [[0,0],[1,0],[1,-1],[0,2],[1,2]],
+        '3>2': [[0,0],[-1,0],[-1,1],[0,-2],[-1,-2]],
+        '3>0': [[0,0],[-1,0],[-1,1],[0,-2],[-1,-2]],
+        '0>3': [[0,0],[1,0],[1,-1],[0,2],[1,2]]
+      };
+      const KICKS_I = {
+        '0>1': [[0,0],[-2,0],[1,0],[-2,1],[1,-2]],
+        '1>0': [[0,0],[2,0],[-1,0],[2,-1],[-1,2]],
+        '1>2': [[0,0],[-1,0],[2,0],[-1,-2],[2,1]],
+        '2>1': [[0,0],[1,0],[-2,0],[1,2],[-2,-1]],
+        '2>3': [[0,0],[2,0],[-1,0],[2,-1],[-1,2]],
+        '3>2': [[0,0],[-2,0],[1,0],[-2,1],[1,-2]],
+        '3>0': [[0,0],[1,0],[-2,0],[1,2],[-2,-1]],
+        '0>3': [[0,0],[-1,0],[2,0],[-1,-2],[2,1]]
+      };
+
+      // Classic color palettes per theme
+      const THEMES = {
+        arcade: {
+          id: 'arcade',
+          name: '經典街機原色',
+          desc: '高對比復古街機機台與經典立體糖果色方塊',
+          cost: 0,
+          boardBg: '#0c0f16',
+          gridLine: 'rgba(255,255,255,0.055)',
+          ghostStroke: 'rgba(255,255,255,0.38)',
+          ghostFill: 'rgba(255,255,255,0.09)',
+          colors: {
+            I: '#34c6eb', O: '#f2c94c', T: '#b565d9',
+            S: '#48c774', Z: '#eb5757', J: '#4a80f0', L: '#f2994a'
+          }
+        },
+        handheld: {
+          id: 'handheld',
+          name: '1989 懷舊掌機綠幕',
+          desc: '致敬經典黑白點陣掌機的橄欖綠液晶質感',
+          cost: 160,
+          boardBg: '#9bbc0f',
+          gridLine: 'rgba(15, 56, 15, 0.14)',
+          ghostStroke: 'rgba(15, 56, 15, 0.55)',
+          ghostFill: 'rgba(15, 56, 15, 0.12)',
+          colors: {
+            I: '#306230', O: '#0f380f', T: '#306230',
+            S: '#255225', Z: '#0f380f', J: '#1e471e', L: '#306230'
+          },
+          isLcd: true
+        },
+        famicom: {
+          id: 'famicom',
+          name: '紅白機懷舊典藏',
+          desc: '象牙白與酒紅金邊的客廳電視黃金年代配色',
+          cost: 280,
+          boardBg: '#170a0d',
+          gridLine: 'rgba(255, 224, 160, 0.07)',
+          ghostStroke: 'rgba(255, 212, 112, 0.45)',
+          ghostFill: 'rgba(255, 212, 112, 0.1)',
+          colors: {
+            I: '#58d4e8', O: '#ffcf4d', T: '#e878b8',
+            S: '#63d471', Z: '#f0544f', J: '#5e8cf5', L: '#ff9642'
+          }
+        },
+        gold: {
+          id: 'gold',
+          name: '黑金典藏尊榮版',
+          desc: '黑曜石盤面搭配暖金寶石方塊，華麗而不刺眼',
+          cost: 420,
+          boardBg: '#0c0905',
+          gridLine: 'rgba(255, 211, 99, 0.07)',
+          ghostStroke: 'rgba(255, 211, 99, 0.45)',
+          ghostFill: 'rgba(255, 211, 99, 0.1)',
+          colors: {
+            I: '#ffd866', O: '#f5b027', T: '#e09145',
+            S: '#7ad489', Z: '#e36459', J: '#6ca8e8', L: '#f7c552'
+          }
+        }
+      };
+
+      /* ==========================================================================
+         2. UPGRADES, ITEMS, ACHIEVEMENTS, MISSIONS & IN-RUN PERKS
+         ========================================================================== */
+      const PERMANENT_UPGRADES = [
+        {
+          id: 'preview',
+          name: '方塊預覽擴充',
+          desc: '增加右側預覽佇列顯示數量，提前規劃更輕鬆',
+          maxLv: 3,
+          baseCost: 80,
+          stepCost: 90,
+          effectText: lv => `顯示 ${lv + 1} 個下一個方塊`
+        },
+        {
+          id: 'softGravity',
+          name: '溫柔重力引擎',
+          desc: '減緩下落速度並延長落地緩衝時間，手感更悠閒',
+          maxLv: 5,
+          baseCost: 60,
+          stepCost: 70,
+          effectText: lv => `落速 -${lv * 7}% · 緩衝 +${lv * 90}ms`
+        },
+        {
+          id: 'coinBoost',
+          name: '金幣聚寶磁鐵',
+          desc: '大幅提升每次消行、連擊與黃金方塊的金幣收益',
+          maxLv: 5,
+          baseCost: 70,
+          stepCost: 80,
+          effectText: lv => `金幣收益 +${lv * 25}%`
+        },
+        {
+          id: 'scoreBoost',
+          name: '經典積分大師',
+          desc: '永久提升每局所有消行的基礎得分倍率',
+          maxLv: 5,
+          baseCost: 70,
+          stepCost: 80,
+          effectText: lv => `分數倍率 +${lv * 20}%`
+        },
+        {
+          id: 'luckyI',
+          name: '幸運長條與金塊',
+          desc: '堆疊偏高時更容易出現長條 I，且黃金方塊更頻繁',
+          maxLv: 5,
+          baseCost: 90,
+          stepCost: 90,
+          effectText: lv => `幸運加成 +${lv * 18}%`
+        },
+        {
+          id: 'starterKit',
+          name: '開局護盾與補給',
+          desc: '每局開始自動贈送容錯護盾與免費道具次數',
+          maxLv: 4,
+          baseCost: 110,
+          stepCost: 120,
+          effectText: lv => `每局自帶 ${1 + Math.floor((lv + 1) / 2)} 護盾 · +${lv} 隨機道具`
+        }
+      ];
+
+      const SHOP_ITEMS = [
+        { id: 'bomb', name: '消底炸彈', desc: '立即炸毀最底 2 行並獲得完整分數與金幣', cost: 45, tag: '熱銷' },
+        { id: 'magicI', name: '天降長條', desc: '立刻將目前下落方塊變成經典 4 格長條 I', cost: 40, tag: '四消必備' },
+        { id: 'slowMo', name: '時光緩流', desc: '15 秒內下落減速 50% 且得分雙倍', cost: 50, tag: '輕鬆高分' },
+        { id: 'shield', name: '容錯護盾', desc: '觸頂時自動觸發，清除頂部 6 行續命繼續玩', cost: 65, tag: '保命神器' }
+      ];
+
+      const ACHIEVEMENTS = [
+        { id: 'first_clear', name: '初試啼聲', desc: '累計消除 5 行方塊', reward: 60, check: s => s.totalLines >= 5 },
+        { id: 'line_50', name: '方塊熟手', desc: '累計消除 50 行方塊', reward: 150, check: s => s.totalLines >= 50 },
+        { id: 'first_tetris', name: '經典四消！', desc: '完成 1 次同時消除 4 行 (TETRIS)', reward: 120, check: s => s.totalTetrises >= 1 },
+        { id: 'combo_3', name: '行雲流水', desc: '達成 3 連擊 (COMBO x3)', reward: 100, check: s => s.maxCombo >= 3 },
+        { id: 'score_5000', name: '街機達人', desc: '單局分數突破 5,000 分', reward: 140, check: s => s.highScore >= 5000 },
+        { id: 'gold_collector', name: '黃金收藏家', desc: '累計消除 5 個黃金獎勵方塊', reward: 120, check: s => s.totalGolden >= 5 },
+        { id: 'upgrade_3', name: '工坊學徒', desc: '在升級工坊累計強化 3 次', reward: 130, check: s => s.totalUpgrades >= 3 },
+        { id: 'fever_2', name: '狂熱節奏', desc: '累計觸發 2 次 FEVER 狂熱時刻', reward: 150, check: s => s.totalFevers >= 2 }
+      ];
+
+      const MISSION_POOL = [
+        { type: 'lines', target: 6, title: '輕鬆消行：累計消除 6 行', rewardCoins: 65, rewardItem: 'bomb' },
+        { type: 'lines', target: 12, title: '暢快連消：累計消除 12 行', rewardCoins: 110, rewardItem: 'magicI' },
+        { type: 'doubles', target: 2, title: '雙消好手：完成 2 次雙行以上消除', rewardCoins: 80, rewardItem: 'slowMo' },
+        { type: 'golden', target: 2, title: '淘金達人：消除 2 個黃金獎勵方塊', rewardCoins: 95, rewardItem: 'bomb' },
+        { type: 'combo', target: 2, title: '連擊體驗：達成 1 次 2 連擊以上', rewardCoins: 75, rewardItem: 'magicI' },
+        { type: 'hold', target: 2, title: '靈活暫存：使用暫存功能 2 次', rewardCoins: 60, rewardItem: 'slowMo' },
+        { type: 'score', target: 2500, title: '積分挑戰：累計獲得 2,500 分', rewardCoins: 85, rewardItem: 'shield' }
+      ];
+
+      const RUN_PERK_POOL = [
+        { id: 'score_up', rarity: '普通', title: '積分增幅 +30%', desc: '本局所有消行得分永久提升 30%', apply: r => { r.scoreMult += 0.30; } },
+        { id: 'coin_rain', rarity: '稀有', title: '金幣寶藏雨', desc: '立刻獲得 +70 金幣，本局金幣收益 +25%', apply: (r) => { addCoins(70); r.coinMult += 0.25; } },
+        { id: 'clear_bottom', rarity: '稀有', title: '清底衝擊波', desc: '立刻消除盤面最底部 2 行並計入得分', apply: () => { clearBottomRows(2, true); } },
+        { id: 'slow_down', rarity: '普通', title: '悠閒慢板', desc: '本局下落速度減緩 15%，更好思考落點', apply: r => { r.speedFactor *= 0.85; } },
+        { id: 'refill_kit', rarity: '稀有', title: '經典道具箱', desc: '立刻獲得 1 個消底炸彈與 1 個天降長條', apply: () => { save.inventory.bomb++; save.inventory.magicI++; persistSave(); } },
+        { id: 'golden_aura', rarity: '傳說', title: '點石成金光環', desc: '黃金方塊出現機率大幅提升，且每塊 +35 金幣', apply: r => { r.goldenBonus += 35; r.goldenChance += 0.18; } },
+        { id: 'fever_boost', rarity: '稀有', title: '狂熱充能加速', desc: '狂熱槽充能速度 +40%，並立即充能 50%', apply: r => { r.feverRate += 0.4; addFever(50); } },
+        { id: 'shield_up', rarity: '傳說', title: '黃金守護盾', desc: '本局額外獲得 +1 層容錯護盾', apply: r => { r.shields += 1; } }
+      ];
+
+      /* ==========================================================================
+         3. PERSISTENT SAVE STATE
+         ========================================================================== */
+      function defaultSave() {
+        return {
+          coins: 120,
+          highScore: 0,
+          totalLines: 0,
+          totalGames: 0,
+          totalTetrises: 0,
+          totalGolden: 0,
+          totalUpgrades: 0,
+          totalFevers: 0,
+          maxCombo: 0,
+          xp: 0,
+          upgrades: { preview: 1, softGravity: 0, coinBoost: 0, scoreBoost: 0, luckyI: 0, starterKit: 0 },
+          inventory: { bomb: 2, magicI: 2, slowMo: 1, shield: 1 },
+          unlockedThemes: ['arcade'],
+          currentTheme: 'arcade',
+          claimedAchievements: {},
+          missions: [
+            { ...MISSION_POOL[0], id: 'm1', progress: 0, claimed: false },
+            { ...MISSION_POOL[2], id: 'm2', progress: 0, claimed: false },
+            { ...MISSION_POOL[5], id: 'm3', progress: 0, claimed: false }
+          ],
+          missionSeed: 3,
+          chestLines: 0,
+          chestsReady: 0,
+          lastDailyDate: '',
+          settings: { sfx: true, bgm: false, ghost: true, grid: true }
+        };
+      }
+
+      let save = loadSave();
+      function loadSave() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultSave();
+          const parsed = JSON.parse(raw);
+          const def = defaultSave();
+          return {
+            ...def,
+            ...parsed,
+            upgrades: { ...def.upgrades, ...(parsed.upgrades || {}) },
+            inventory: { ...def.inventory, ...(parsed.inventory || {}) },
+            settings: { ...def.settings, ...(parsed.settings || {}) },
+            claimedAchievements: parsed.claimedAchievements || {},
+            missions: Array.isArray(parsed.missions) && parsed.missions.length ? parsed.missions : def.missions,
+            unlockedThemes: Array.isArray(parsed.unlockedThemes) ? parsed.unlockedThemes : ['arcade']
+          };
+        } catch {
+          return defaultSave();
+        }
+      }
+
+      function persistSave() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(save)); } catch {}
+      }
+
+      function getRankInfo() {
+        const xp = save.xp || 0;
+        const rankLv = Math.floor(Math.sqrt(xp / 60)) + 1;
+        const titles = ['新手', '玩家', '熟手', '達人', '高手', '名師', '大師', '傳奇', '經典宗師'];
+        const title = titles[Math.min(titles.length - 1, Math.floor((rankLv - 1) / 2))];
+        return { rankLv, title };
+      }
+
+      function todayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+      }
+
+      /* ==========================================================================
+         4. RETRO 8-BIT WEB AUDIO SYNTHESIZER (NO EXTERNAL AUDIO FILES)
+         ========================================================================== */
+      const Sound = (() => {
+        let ctx = null;
+        let bgmTimer = null;
+        let bgmIdx = 0;
+
+        // Classic Korobeiniki-inspired gentle nostalgic sequence [freq, beats]
+        const MELODY = [
+          [659, 1], [494, 0.5], [523, 0.5], [587, 1], [523, 0.5], [494, 0.5],
+          [440, 1], [440, 0.5], [523, 0.5], [659, 1], [587, 0.5], [523, 0.5],
+          [494, 1.5], [523, 0.5], [587, 1], [659, 1],
+          [523, 1], [440, 1], [440, 1.5], [0, 0.5],
+          [587, 1], [698, 0.5], [880, 1], [784, 0.5], [698, 0.5],
+          [659, 1.5], [523, 0.5], [659, 1], [587, 0.5], [523, 0.5],
+          [494, 1], [494, 0.5], [523, 0.5], [587, 1], [659, 1],
+          [523, 1], [440, 1], [440, 1.5], [0, 0.5]
+        ];
+
+        function ensureCtx() {
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) ctx = new AC();
+          }
+          if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+          return ctx;
+        }
+
+        function tone(freq, duration, type = 'square', gainVal = 0.06, delay = 0) {
+          if (!save.settings.sfx || !freq) return;
+          const ac = ensureCtx();
+          if (!ac) return;
+          const t0 = ac.currentTime + delay;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(gainVal, t0);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t0 + duration);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(t0);
+          osc.stop(t0 + duration + 0.01);
+        }
+
+        function playBgmStep() {
+          if (!save.settings.bgm || !game.running || game.paused) return;
+          const ac = ensureCtx();
+          if (!ac) return;
+          const [freq, beats] = MELODY[bgmIdx % MELODY.length];
+          bgmIdx++;
+          const stepMs = (game.feverTimer > 0 ? 235 : 280) * beats;
+          if (freq > 0) {
+            const t0 = ac.currentTime;
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.042, t0);
+            gain.gain.exponentialRampToValueAtTime(0.001, t0 + (stepMs / 1000) * 0.88);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(t0);
+            osc.stop(t0 + (stepMs / 1000));
+          }
+          bgmTimer = setTimeout(playBgmStep, stepMs);
+        }
+
+        function startBgm() {
+          stopBgm();
+          if (save.settings.bgm && game.running && !game.paused) {
+            playBgmStep();
+          }
+        }
+        function stopBgm() {
+          if (bgmTimer) { clearTimeout(bgmTimer); bgmTimer = null; }
+        }
+
+        return {
+          unlock: ensureCtx,
+          startBgm,
+          stopBgm,
+          move: () => tone(260, 0.035, 'square', 0.03),
+          rotate: () => tone(420, 0.055, 'triangle', 0.055),
+          lock: () => tone(150, 0.07, 'triangle', 0.065),
+          drop: () => { tone(200, 0.05, 'square', 0.05); tone(120, 0.07, 'triangle', 0.06, 0.025); },
+          clear: (lines, combo) => {
+            const base = 440 + combo * 45;
+            for (let i = 0; i < Math.min(lines + 1, 5); i++) {
+              tone(base * Math.pow(1.12, i), 0.11, 'square', 0.055, i * 0.055);
+            }
+          },
+          coin: () => { tone(987, 0.06, 'square', 0.05); tone(1318, 0.14, 'square', 0.055, 0.06); },
+          levelUp: () => {
+            [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.14, 'square', 0.06, i * 0.08));
+          },
+          skill: () => {
+            [330, 494, 659, 880].forEach((f, i) => tone(f, 0.09, 'triangle', 0.065, i * 0.045));
+          },
+          shield: () => {
+            [440, 554, 659, 880, 1108].forEach((f, i) => tone(f, 0.14, 'triangle', 0.07, i * 0.05));
+          },
+          gameOver: () => {
+            [392, 349, 311, 261].forEach((f, i) => tone(f, 0.18, 'sawtooth', 0.05, i * 0.14));
+          }
+        };
+      })();
+
+      /* ==========================================================================
+         5. GAME ENGINE STATE
+         ========================================================================== */
+      const game = {
+        mode: 'classic', // 'classic' | 'zen'
+        running: false,
+        paused: false,
+        over: false,
+        board: [],
+        bag: [],
+        nextQueue: [],
+        current: null,
+        hold: null,
+        holdUsed: false,
+        score: 0,
+        lines: 0,
+        level: 1,
+        linesInLevel: 0,
+        linesNeeded: 6,
+        combo: 0,
+        maxComboRun: 0,
+        runCoins: 0,
+        dropAcc: 0,
+        lockTimer: 0,
+        lockResets: 0,
+        clearFlash: null, // { rows: [], timer: 220 }
+        particles: [],
+        fever: 0,
+        feverTimer: 0,
+        slowMoTimer: 0,
+        runPerks: [],
+        // In-run dynamic modifiers
+        runMod: {
+          scoreMult: 1,
+          coinMult: 1,
+          speedFactor: 1,
+          goldenChance: 0.18,
+          goldenBonus: 20,
+          feverRate: 1,
+          shields: 1
+        }
+      };
+
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const holdDesktopCtx = document.getElementById('holdCanvasDesktop').getContext('2d');
+      const holdMobileCtx = document.getElementById('holdCanvasMobile').getContext('2d');
+      const nextDesktopCtx = document.getElementById('nextCanvasDesktop').getContext('2d');
+      const nextMobileCtx = document.getElementById('nextCanvasMobile').getContext('2d');
+
+      function createEmptyBoard() {
+        return Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+      }
+
+      function refillBag() {
+        const items = [...PIECE_KEYS];
+        for (let i = items.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [items[i], items[j]] = [items[j], items[i]];
+        }
+        // Friendly assistance: if stack is getting tall & player upgraded luckyI, favor an extra I piece
+        const highestRow = getHighestFilledRow();
+        const luckyChance = 0.08 + save.upgrades.luckyI * 0.06;
+        if (highestRow <= 10 && Math.random() < luckyChance) {
+          items[0] = 'I';
+        }
+        game.bag.push(...items);
+      }
+
+      function getHighestFilledRow() {
+        for (let r = 0; r < ROWS; r++) {
+          if (game.board[r].some(Boolean)) return r;
+        }
+        return ROWS;
+      }
+
+      function popNextPieceType() {
+        while (game.nextQueue.length < 5) {
+          if (game.bag.length === 0) refillBag();
+          game.nextQueue.push(game.bag.shift());
+        }
+        const type = game.nextQueue.shift();
+        while (game.nextQueue.length < 5) {
+          if (game.bag.length === 0) refillBag();
+          game.nextQueue.push(game.bag.shift());
+        }
+        return type;
+      }
+
+      function makePiece(type) {
+        const shape = SHAPES[type][0];
+        const w = shape[0].length;
+        // Decide if a cell inside this piece is a Golden Bonus Block
+        const goldProb = game.runMod.goldenChance + save.upgrades.luckyI * 0.04;
+        let goldenCell = null;
+        if (Math.random() < goldProb) {
+          const cells = [];
+          shape.forEach((row, r) => row.forEach((v, c) => { if (v) cells.push([r, c]); }));
+          goldenCell = cells[Math.floor(Math.random() * cells.length)];
+        }
+        return {
+          type,
+          rot: 0,
+          x: Math.floor((COLS - w) / 2),
+          y: type === 'I' ? -1 : 0,
+          goldenIndex: goldenCell ? goldenCell[0] * 4 + goldenCell[1] : -1
+        };
+      }
+
+      function getPieceCells(piece, ox = 0, oy = 0, rot = piece.rot) {
+        const shape = SHAPES[piece.type][rot];
+        const cells = [];
+        let idx = 0;
+        for (let r = 0; r < shape.length; r++) {
+          for (let c = 0; c < shape[r].length; c++) {
+            if (shape[r][c]) {
+              cells.push({
+                x: piece.x + c + ox,
+                y: piece.y + r + oy,
+                isGolden: piece.goldenIndex === (r * 4 + c) && idx >= 0
+              });
+              idx++;
+            }
+          }
+        }
+        return cells;
+      }
+
+      function collides(piece, ox = 0, oy = 0, rot = piece.rot) {
+        const cells = getPieceCells(piece, ox, oy, rot);
+        for (const cell of cells) {
+          if (cell.x < 0 || cell.x >= COLS || cell.y >= ROWS) return true;
+          if (cell.y >= 0 && game.board[cell.y][cell.x]) return true;
+        }
+        return false;
+      }
+
+      function getDropIntervalMs() {
+        // Gentle, friendly classic curve (never brutally fast)
+        const effLv = game.mode === 'zen' ? Math.min(game.level, 3) : game.level;
+        const base = Math.max(270, 980 - (effLv - 1) * 58);
+        const softUpgrade = 1 + save.upgrades.softGravity * 0.08;
+        let ms = base * softUpgrade / game.runMod.speedFactor;
+        if (game.slowMoTimer > 0) ms *= 1.85;
+        if (game.feverTimer > 0) ms *= 1.25;
+        return Math.min(1400, Math.max(240, ms));
+      }
+
+      function getLockDelayMs() {
+        return 660 + save.upgrades.softGravity * 90;
+      }
+
+      /* ==========================================================================
+         6. GAMEPLAY ACTIONS: MOVE, ROTATE, HOLD, DROP, LOCK, CLEAR
+         ========================================================================== */
+      function spawnNext(forcedType = null) {
+        const type = forcedType || popNextPieceType();
+        const piece = makePiece(type);
+        if (collides(piece, 0, 0)) {
+          // Check Safety Shield!
+          if (game.runMod.shields > 0) {
+            triggerSafetyShield();
+            game.current = piece;
+            return;
+          }
+          endGame();
+          return;
+        }
+        game.current = piece;
+        game.lockTimer = 0;
+        game.lockResets = 0;
+        game.holdUsed = false;
+        renderSideCanvases();
+      }
+
+      function triggerSafetyShield() {
+        game.runMod.shields--;
+        // Clear top 7 rows safely with celebration
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (game.board[r][c]) {
+              spawnParticles(c * CELL + 15, r * CELL + 15, '#ffd966', 5);
+              game.board[r][c] = null;
+            }
+          }
+        }
+        game.slowMoTimer = Math.max(game.slowMoTimer, 4000);
+        Sound.shield();
+        showFloatText('容錯護盾發動！清除頂層續命！', '#67d5f5', 38);
+        updateHUD();
+      }
+
+      function movePiece(dx, dy, isSoftDrop = false) {
+        if (!game.running || game.paused || game.clearFlash || !game.current) return false;
+        if (!collides(game.current, dx, dy)) {
+          game.current.x += dx;
+          game.current.y += dy;
+          if (dx !== 0) {
+            Sound.move();
+            if (collides(game.current, 0, 1) && game.lockResets < 12) {
+              game.lockTimer = 0;
+              game.lockResets++;
+            }
+          }
+          if (isSoftDrop && dy > 0) {
+            addScore(1);
+            game.dropAcc = 0;
+          }
+          return true;
+        }
+        return false;
+      }
+
+      function rotatePiece(dir = 1) {
+        if (!game.running || game.paused || game.clearFlash || !game.current) return;
+        const p = game.current;
+        if (p.type === 'O') { Sound.rotate(); return; }
+        const oldRot = p.rot;
+        const newRot = (oldRot + dir + 4) % 4;
+        const key = `${oldRot}>${newRot}`;
+        const kicks = p.type === 'I' ? (KICKS_I[key] || [[0,0]]) : (KICKS_JLSTZ[key] || [[0,0]]);
+        for (const [kx, ky] of kicks) {
+          if (!collides(p, kx, ky, newRot)) {
+            p.x += kx;
+            p.y += ky;
+            p.rot = newRot;
+            Sound.rotate();
+            if (collides(p, 0, 1) && game.lockResets < 12) {
+              game.lockTimer = 0;
+              game.lockResets++;
+            }
+            return;
+          }
+        }
+      }
+
+      function hardDrop() {
+        if (!game.running || game.paused || game.clearFlash || !game.current) return;
+        let dist = 0;
+        while (!collides(game.current, 0, 1)) {
+          game.current.y++;
+          dist++;
+        }
+        if (dist > 0) addScore(dist * 2);
+        Sound.drop();
+        // Subtle impact particles
+        const cells = getPieceCells(game.current);
+        cells.forEach(c => spawnParticles(c.x * CELL + 15, (c.y + 1) * CELL, '#ffffff', 2));
+        lockCurrentPiece();
+      }
+
+      function holdCurrentPiece() {
+        if (!game.running || game.paused || game.clearFlash || !game.current || game.holdUsed) return;
+        const currType = game.current.type;
+        if (game.hold) {
+          const swapType = game.hold;
+          game.hold = currType;
+          game.current = makePiece(swapType);
+        } else {
+          game.hold = currType;
+          spawnNext();
+        }
+        game.holdUsed = true;
+        game.lockTimer = 0;
+        Sound.rotate();
+        trackMission('hold', 1);
+        renderSideCanvases();
+      }
+
+      function lockCurrentPiece() {
+        if (!game.current) return;
+        const cells = getPieceCells(game.current);
+        let overflow = false;
+        for (const c of cells) {
+          if (c.y < 0) {
+            overflow = true;
+          } else {
+            game.board[c.y][c.x] = {
+              type: game.current.type,
+              golden: c.isGolden
+            };
+          }
+        }
+        if (overflow) {
+          if (game.runMod.shields > 0) {
+            triggerSafetyShield();
+            spawnNext();
+            return;
+          }
+          endGame();
+          return;
+        }
+        Sound.lock();
+        game.current = null;
+
+        // Detect full rows
+        const fullRows = [];
+        for (let r = 0; r < ROWS; r++) {
+          if (game.board[r].every(cell => cell !== null)) {
+            fullRows.push(r);
+          }
+        }
+
+        if (fullRows.length > 0) {
+          game.clearFlash = { rows: fullRows, timer: 210 };
+        } else {
+          game.combo = 0;
+          updateHUD();
+          spawnNext();
+        }
+      }
+
+      function finalizeRowClear(fullRows, fromSkill = false) {
+        const count = fullRows.length;
+        if (count === 0) return;
+
+        // Count golden cells & emit particles
+        let goldenHits = 0;
+        const palette = THEMES[save.currentTheme].colors;
+        for (const r of fullRows) {
+          for (let c = 0; c < COLS; c++) {
+            const cell = game.board[r][c];
+            if (cell) {
+              if (cell.golden) goldenHits++;
+              spawnParticles(c * CELL + 15, r * CELL + 15, cell.golden ? '#ffd966' : palette[cell.type], 5);
+            }
+          }
+        }
+
+        // Remove rows from bottom to top cleanly
+        const sorted = [...fullRows].sort((a, b) => b - a);
+        for (const r of sorted) {
+          game.board.splice(r, 1);
+        }
+        for (let i = 0; i < count; i++) {
+          game.board.unshift(Array(COLS).fill(null));
+        }
+
+        // Scoring & Combos
+        game.combo++;
+        if (game.combo > game.maxComboRun) game.maxComboRun = game.combo;
+        if (game.combo > save.maxCombo) save.maxCombo = game.combo;
+
+        const basePts = [0, 120, 320, 600, 1000][Math.min(count, 4)] || (count * 300);
+        const permScoreMult = 1 + save.upgrades.scoreBoost * 0.20;
+        const feverMult = game.feverTimer > 0 ? 2 : 1;
+        const slowMult = game.slowMoTimer > 0 ? 2 : 1;
+        const comboBonus = (game.combo > 1 ? (game.combo - 1) * 80 : 0);
+        const earnedScore = Math.round((basePts + comboBonus) * (1 + (game.level - 1) * 0.12) * permScoreMult * game.runMod.scoreMult * feverMult * slowMult);
+        addScore(earnedScore);
+
+        // Coins calculation (generous & fun!)
+        const baseCoins = [0, 8, 20, 38, 68][Math.min(count, 4)] || (count * 18);
+        const goldenCoins = goldenHits * game.runMod.goldenBonus;
+        const permCoinMult = 1 + save.upgrades.coinBoost * 0.25;
+        const totalCoins = Math.round((baseCoins + goldenCoins + (game.combo > 1 ? game.combo * 4 : 0)) * permCoinMult * game.runMod.coinMult * feverMult);
+        addCoins(totalCoins);
+        game.runCoins += totalCoins;
+
+        // Lifetime stats & XP
+        game.lines += count;
+        game.linesInLevel += count;
+        save.totalLines += count;
+        save.xp += count * 12 + (count >= 4 ? 40 : 0);
+        if (count >= 4) save.totalTetrises++;
+        if (goldenHits > 0) save.totalGolden += goldenHits;
+
+        // Line Clear Chest progress (every 10 lines = 1 chest!)
+        save.chestLines += count;
+        while (save.chestLines >= 10) {
+          save.chestLines -= 10;
+          save.chestsReady++;
+          showFloatText('解鎖 1 個獎勵寶箱！', '#ffd966', 25);
+        }
+
+        // Fever gauge
+        addFever((count * 14 + (count >= 4 ? 22 : 0)) * game.runMod.feverRate);
+
+        // Missions & Achievements
+        trackMission('lines', count);
+        if (count >= 2) trackMission('doubles', 1);
+        if (goldenHits > 0) trackMission('golden', goldenHits);
+        if (game.combo >= 2) trackMission('combo', 1);
+        checkAchievements();
+        persistSave();
+
+        // Audio & Toast feedback
+        Sound.clear(count, game.combo);
+        if (goldenHits > 0) Sound.coin();
+
+        const labels = ['', '單行消除', '雙行連消!', '三行大消!!', '經典四消 TETRIS!!!'];
+        const msg = fromSkill
+          ? `爆破消除 +${earnedScore} · +${totalCoins}金幣`
+          : `${labels[Math.min(count, 4)]}${game.combo > 1 ? ` ${game.combo}連擊` : ''} +${earnedScore}`;
+        showFloatText(msg, count >= 4 ? '#ffd966' : '#8ae6ac', 42);
+        if (goldenHits > 0) {
+          showFloatText(`黃金方塊 +${goldenCoins} 金幣!`, '#ffd24c', 55);
+        }
+
+        // Level up check (opens 3-choice blessing modal!)
+        if (game.linesInLevel >= game.linesNeeded) {
+          game.linesInLevel -= game.linesNeeded;
+          game.level++;
+          game.linesNeeded = Math.min(14, 6 + (game.level - 1) * 2);
+          Sound.levelUp();
+          updateHUD();
+          openLevelUpChoice();
+          return;
+        }
+
+        updateHUD();
+        if (!fromSkill) spawnNext();
+      }
+
+      function addScore(pts) {
+        game.score += pts;
+        if (game.score > save.highScore) save.highScore = game.score;
+        trackMission('score', pts);
+      }
+
+      function addCoins(amount) {
+        save.coins += amount;
+        persistSave();
+      }
+
+      function addFever(amount) {
+        if (game.feverTimer > 0) return;
+        game.fever = Math.min(100, game.fever + amount);
+        if (game.fever >= 100) {
+          game.fever = 0;
+          game.feverTimer = 12000;
+          save.totalFevers++;
+          Sound.levelUp();
+          showFloatText('FEVER 狂熱時刻！雙倍分數與金幣！', '#ffd966', 32);
+          checkAchievements();
+        }
+      }
+
+      /* ==========================================================================
+         7. ACTIVE CLASSIC SKILLS (BOMB / MAGIC-I / SLOW-MO)
+         ========================================================================== */
+      function clearBottomRows(n, freeFromPerk = false) {
+        const targetRows = [];
+        for (let r = ROWS - 1; r >= Math.max(0, ROWS - n); r--) {
+          if (game.board[r].some(Boolean)) targetRows.push(r);
+        }
+        if (targetRows.length === 0) {
+          if (!freeFromPerk) {
+            showFloatText('底部目前是空的喔！', '#ffd24c', 45);
+            return false;
+          }
+          return false;
+        }
+        finalizeRowClear(targetRows, true);
+        return true;
+      }
+
+      function useSkillBomb() {
+        if (!game.running || game.paused || game.clearFlash) return;
+        if (save.inventory.bomb <= 0) {
+          showFloatText('炸彈不足，可去升級工坊補給', '#ff9696', 45);
+          return;
+        }
+        if (clearBottomRows(2, false)) {
+          save.inventory.bomb--;
+          Sound.skill();
+          persistSave();
+          updateHUD();
+        }
+      }
+
+      function useSkillMagicI() {
+        if (!game.running || game.paused || game.clearFlash || !game.current) return;
+        if (save.inventory.magicI <= 0) {
+          showFloatText('天降長條不足，可去升級工坊補給', '#ff9696', 45);
+          return;
+        }
+        if (game.current.type === 'I') {
+          showFloatText('目前已經是經典長條了！', '#67d5f5', 45);
+          return;
+        }
+        save.inventory.magicI--;
+        const newP = makePiece('I');
+        newP.goldenIndex = 5; // Bonus: Magic I always carries a Golden Block!
+        game.current = newP;
+        game.lockTimer = 0;
+        Sound.skill();
+        showFloatText('天降黃金長條！準備四消！', '#67d5f5', 40);
+        persistSave();
+        updateHUD();
+      }
+
+      function useSkillSlowMo() {
+        if (!game.running || game.paused) return;
+        if (save.inventory.slowMo <= 0) {
+          showFloatText('時光緩流不足，可去升級工坊補給', '#ff9696', 45);
+          return;
+        }
+        save.inventory.slowMo--;
+        game.slowMoTimer = 15000;
+        Sound.skill();
+        showFloatText('時光緩流 15 秒 · 減速並雙倍積分！', '#8ae6ac', 40);
+        persistSave();
+        updateHUD();
+      }
+
+      /* ==========================================================================
+         8. LEVEL-UP 3-CHOICE BLESSING SYSTEM
+         ========================================================================== */
+      function openLevelUpChoice() {
+        game.paused = true;
+        Sound.stopBgm();
+        const modal = document.getElementById('levelUpModal');
+        const container = document.getElementById('levelUpCards');
+        document.getElementById('levelUpHeading').textContent = `恭喜升至 Lv.${game.level} — 挑選一項經典祝福`;
+
+        // Pick 3 unique random perks
+        const shuffled = [...RUN_PERK_POOL].sort(() => Math.random() - 0.5).slice(0, 3);
+        container.innerHTML = '';
+
+        shuffled.forEach(perk => {
+          const rarityStyle = perk.rarity === '傳說'
+            ? 'border-[#ffd966] bg-[#ffd966]/15 text-[#ffd966]'
+            : perk.rarity === '稀有'
+              ? 'border-[#67d5f5] bg-[#67d5f5]/15 text-[#67d5f5]'
+              : 'border-white/30 bg-white/10 text-white/80';
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'retro-panel hover:brightness-115 rounded-xl p-3 text-left flex flex-col justify-between gap-2 transition cursor-pointer border-2 hover:border-[#f5b942]';
+          card.innerHTML = `
+            <div>
+              <span class="inline-block text-xs px-2 py-0.5 rounded-full border font-bold mb-2 ${rarityStyle}">${perk.rarity}</span>
+              <div class="text-sm font-extrabold text-white mb-1">${perk.title}</div>
+              <p class="text-xs text-white/75 leading-relaxed">${perk.desc}</p>
+            </div>
+            <div class="retro-btn retro-btn-gold text-center py-1.5 rounded-lg text-xs mt-1">選擇此祝福</div>
+          `;
+          card.addEventListener('click', () => {
+            perk.apply(game.runMod);
+            game.runPerks.push(perk.title);
+            modal.classList.add('hidden');
+            game.paused = false;
+            Sound.coin();
+            showFloatText(`獲得祝福：${perk.title}`, '#ffd966', 36);
+            updateHUD();
+            if (!game.current && !game.clearFlash) spawnNext();
+            Sound.startBgm();
+          });
+          container.appendChild(card);
+        });
+
+        modal.classList.remove('hidden');
+      }
+
+      /* ==========================================================================
+         9. MISSIONS, ACHIEVEMENTS, CHESTS & SHOP UI
+         ========================================================================== */
+      function trackMission(type, amount) {
+        let changed = false;
+        for (const m of save.missions) {
+          if (m.type === type && !m.claimed) {
+            m.progress = Math.min(m.target, m.progress + amount);
+            changed = true;
+          }
+        }
+        if (changed) updateBadges();
+      }
+
+      function checkAchievements() {
+        let newlyUnlocked = 0;
+        for (const a of ACHIEVEMENTS) {
+          if (!save.claimedAchievements[a.id] && a.check(save)) {
+            newlyUnlocked++;
+          }
+        }
+        if (newlyUnlocked > 0) updateBadges();
+      }
+
+      function countClaimableRewards() {
+        let count = save.chestsReady || 0;
+        if (save.lastDailyDate !== todayStr()) count++;
+        for (const m of save.missions) {
+          if (!m.claimed && m.progress >= m.target) count++;
+        }
+        for (const a of ACHIEVEMENTS) {
+          if (!save.claimedAchievements[a.id] && a.check(save)) count++;
+        }
+        return count;
+      }
+
+      function canAffordAnyUpgrade() {
+        return PERMANENT_UPGRADES.some(u => {
+          const lv = save.upgrades[u.id] || 0;
+          if (lv >= u.maxLv) return false;
+          const cost = u.baseCost + lv * u.stepCost;
+          return save.coins >= cost;
+        });
+      }
+
+      function openRewardChest() {
+        if (save.chestsReady <= 0) return;
+        save.chestsReady--;
+        const coinWin = 55 + Math.floor(Math.random() * 45) + save.upgrades.coinBoost * 12;
+        const itemPool = ['bomb', 'magicI', 'slowMo', 'shield'];
+        const itemNames = { bomb: '消底炸彈', magicI: '天降長條', slowMo: '時光緩流', shield: '容錯護盾' };
+        const picked = itemPool[Math.floor(Math.random() * itemPool.length)];
+        save.coins += coinWin;
+        save.inventory[picked]++;
+        persistSave();
+        Sound.levelUp();
+
+        document.getElementById('chestRewardText').innerHTML =
+          `獲得 <strong class="text-[#ffd24c] font-digital">+${coinWin} 金幣</strong> 與 <strong class="text-[#67d5f5]">${itemNames[picked]} x1</strong>！`;
+        document.getElementById('chestPopupModal').classList.remove('hidden');
+        updateHUD();
+        renderRewardsModal();
+      }
+
+      function claimDailyGift() {
+        if (save.lastDailyDate === todayStr()) return;
+        save.lastDailyDate = todayStr();
+        save.coins += 120;
+        save.inventory.bomb += 1;
+        persistSave();
+        Sound.levelUp();
+        showFloatText('已領取今日禮包 +120金幣 +1炸彈', '#ffd966', 35);
+        updateHUD();
+        renderRewardsModal();
+      }
+
+      let shopTab = 'upgrades';
+      function renderShopModal() {
+        document.getElementById('shopCoinDisplay').textContent = save.coins;
+        const container = document.getElementById('shopContent');
+        container.innerHTML = '';
+
+        document.getElementById('tabPermUpgrades').className =
+          `retro-btn flex-1 py-1.5 rounded-lg text-xs ${shopTab === 'upgrades' ? 'retro-btn-gold' : ''}`;
+        document.getElementById('tabItemSupply').className =
+          `retro-btn flex-1 py-1.5 rounded-lg text-xs ${shopTab === 'items' ? 'retro-btn-gold' : ''}`;
+
+        if (shopTab === 'upgrades') {
+          PERMANENT_UPGRADES.forEach(u => {
+            const lv = save.upgrades[u.id] || 0;
+            const maxed = lv >= u.maxLv;
+            const cost = u.baseCost + lv * u.stepCost;
+            const canBuy = !maxed && save.coins >= cost;
+
+            const row = document.createElement('div');
+            row.className = 'retro-panel rounded-xl p-3 flex items-center justify-between gap-3';
+            row.innerHTML = `
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-extrabold text-white">${u.name}</span>
+                  <span class="text-xs font-digital px-1.5 py-0.5 rounded bg-black/40 text-[#ffd24c]">Lv.${lv}/${u.maxLv}</span>
+                </div>
+                <p class="text-xs text-white/75 mt-0.5">${u.desc}</p>
+                <div class="text-xs text-[#8ae6ac] mt-1">目前效果：${u.effectText(lv)}</div>
+              </div>
+              <button type="button" class="retro-btn ${canBuy ? 'retro-btn-gold' : ''} px-3 py-2 rounded-lg text-xs shrink-0 font-bold" ${!canBuy ? 'disabled' : ''}>
+                ${maxed ? '已滿級' : `升級 ●${cost}`}
+              </button>
+            `;
+            row.querySelector('button').addEventListener('click', () => {
+              if (!canBuy) return;
+              save.coins -= cost;
+              save.upgrades[u.id] = lv + 1;
+              save.totalUpgrades++;
+              checkAchievements();
+              persistSave();
+              Sound.coin();
+              renderShopModal();
+              updateHUD();
+              renderSideCanvases();
+            });
+            container.appendChild(row);
+          });
+        } else {
+          SHOP_ITEMS.forEach(item => {
+            const owned = save.inventory[item.id] || 0;
+            const canBuy = save.coins >= item.cost;
+            const countLabel = item.id === 'shield'
+              ? (game.running ? `本局生效 x${game.runMod.shields} · 備用 x${owned}` : `倉庫備用 x${owned}`)
+              : `持有 x${owned}`;
+            const row = document.createElement('div');
+            row.className = 'retro-panel rounded-xl p-3 flex items-center justify-between gap-3';
+            row.innerHTML = `
+              <div class="min-w-0">
+                <div class="flex items-center flex-wrap gap-1.5">
+                  <span class="text-sm font-extrabold text-white">${item.name}</span>
+                  <span class="text-xs px-1.5 py-0.5 rounded bg-[#45c476]/20 text-[#8ae6ac]">${item.tag}</span>
+                  <span class="text-xs font-digital text-[#ffd24c]">${countLabel}</span>
+                </div>
+                <p class="text-xs text-white/75 mt-0.5">${item.desc}</p>
+              </div>
+              <button type="button" class="retro-btn ${canBuy ? 'retro-btn-gold' : ''} px-3 py-2 rounded-lg text-xs shrink-0 font-bold" ${!canBuy ? 'disabled' : ''}>
+                購買 ●${item.cost}
+              </button>
+            `;
+            row.querySelector('button').addEventListener('click', () => {
+              if (!canBuy) return;
+              save.coins -= item.cost;
+              if (item.id === 'shield' && game.running) {
+                game.runMod.shields++;
+              } else {
+                save.inventory[item.id] = owned + 1;
+              }
+              persistSave();
+              Sound.coin();
+              renderShopModal();
+              updateHUD();
+            });
+            container.appendChild(row);
+          });
+        }
+      }
+
+      let rewardsTab = 'missions';
+      function renderRewardsModal() {
+        const dailyBtn = document.getElementById('btnClaimDaily');
+        const dailyClaimed = save.lastDailyDate === todayStr();
+        dailyBtn.textContent = dailyClaimed ? '今日已領' : '立即領取';
+        dailyBtn.disabled = dailyClaimed;
+
+        document.getElementById('modalChestDesc').textContent = `可開啟：${save.chestsReady} 個（再消 ${10 - save.chestLines} 行 +1）`;
+        const chestBtn = document.getElementById('btnClaimChestModal');
+        chestBtn.disabled = save.chestsReady <= 0;
+
+        const claimedAchCount = Object.keys(save.claimedAchievements).length;
+        document.getElementById('achCountBadge').textContent = `${claimedAchCount}/${ACHIEVEMENTS.length}`;
+
+        document.getElementById('tabMissions').className =
+          `retro-btn flex-1 py-1.5 rounded-lg text-xs ${rewardsTab === 'missions' ? 'retro-btn-gold' : ''}`;
+        document.getElementById('tabAchievements').className =
+          `retro-btn flex-1 py-1.5 rounded-lg text-xs ${rewardsTab === 'achievements' ? 'retro-btn-gold' : ''}`;
+
+        const container = document.getElementById('rewardsContent');
+        container.innerHTML = '';
+        const itemLabels = { bomb: '炸彈', magicI: '長條', slowMo: '緩流', shield: '護盾' };
+
+        if (rewardsTab === 'missions') {
+          save.missions.forEach((m, idx) => {
+            const done = m.progress >= m.target;
+            const pct = Math.min(100, Math.round((m.progress / m.target) * 100));
+            const row = document.createElement('div');
+            row.className = 'retro-panel rounded-xl p-3 flex items-center justify-between gap-3';
+            row.innerHTML = `
+              <div class="flex-1 min-w-0">
+                <div class="text-xs sm:text-sm font-bold text-white">${m.title}</div>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <div class="flex-1 h-2 rounded-full bg-black/45 overflow-hidden">
+                    <div class="h-full bg-[#45c476] transition-all" style="width:${pct}%"></div>
+                  </div>
+                  <span class="text-xs font-digital opacity-80">${m.progress}/${m.target}</span>
+                </div>
+                <div class="text-xs text-[#ffd24c] mt-1">獎勵：+${m.rewardCoins} 金幣 + 1 ${itemLabels[m.rewardItem]}</div>
+              </div>
+              <button type="button" class="retro-btn ${done ? 'retro-btn-gold' : ''} px-3 py-2 rounded-lg text-xs shrink-0 font-bold" ${!done ? 'disabled' : ''}>
+                ${done ? '領取獎勵' : '進行中'}
+              </button>
+            `;
+            row.querySelector('button').addEventListener('click', () => {
+              if (!done) return;
+              save.coins += m.rewardCoins;
+              save.inventory[m.rewardItem]++;
+              // Rotate to a fresh mission immediately!
+              const nextTemplate = MISSION_POOL[save.missionSeed % MISSION_POOL.length];
+              save.missionSeed++;
+              save.missions[idx] = { ...nextTemplate, id: 'm' + Date.now() + idx, progress: 0, claimed: false };
+              persistSave();
+              Sound.levelUp();
+              renderRewardsModal();
+              updateHUD();
+            });
+            container.appendChild(row);
+          });
+        } else {
+          ACHIEVEMENTS.forEach(a => {
+            const unlocked = a.check(save);
+            const claimed = !!save.claimedAchievements[a.id];
+            const row = document.createElement('div');
+            row.className = 'retro-panel rounded-xl p-3 flex items-center justify-between gap-3';
+            row.innerHTML = `
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-extrabold ${claimed ? 'text-[#8ae6ac]' : 'text-white'}">${a.name}</span>
+                  ${claimed ? '<span class="text-xs text-[#8ae6ac]">✓ 已達成</span>' : ''}
+                </div>
+                <p class="text-xs text-white/75 mt-0.5">${a.desc}</p>
+                <div class="text-xs text-[#ffd24c] mt-0.5">勳章獎勵：+${a.reward} 金幣</div>
+              </div>
+              <button type="button" class="retro-btn ${unlocked && !claimed ? 'retro-btn-gold' : ''} px-3 py-2 rounded-lg text-xs shrink-0 font-bold" ${(!unlocked || claimed) ? 'disabled' : ''}>
+                ${claimed ? '已領取' : (unlocked ? '領取勳章' : '未達成')}
+              </button>
+            `;
+            row.querySelector('button').addEventListener('click', () => {
+              if (!unlocked || claimed) return;
+              save.claimedAchievements[a.id] = true;
+              save.coins += a.reward;
+              save.xp += 80;
+              persistSave();
+              Sound.levelUp();
+              renderRewardsModal();
+              updateHUD();
+            });
+            container.appendChild(row);
+          });
+        }
+      }
+
+      function renderSettingsModal() {
+        const list = document.getElementById('themeList');
+        list.innerHTML = '';
+        Object.values(THEMES).forEach(t => {
+          const unlocked = save.unlockedThemes.includes(t.id);
+          const active = save.currentTheme === t.id;
+          const canBuy = !unlocked && save.coins >= t.cost;
+
+          const card = document.createElement('div');
+          card.className = `retro-panel rounded-xl p-2.5 flex flex-col justify-between gap-2 border-2 ${active ? 'border-[#f5b942]' : 'border-transparent'}`;
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-extrabold text-white">${t.name}</span>
+                <div class="flex gap-0.5">
+                  <span class="w-2.5 h-2.5 rounded-[2px]" style="background:${t.colors.I}"></span>
+                  <span class="w-2.5 h-2.5 rounded-[2px]" style="background:${t.colors.O}"></span>
+                  <span class="w-2.5 h-2.5 rounded-[2px]" style="background:${t.colors.Z}"></span>
+                </div>
+              </div>
+              <p class="text-xs text-white/70 mt-1">${t.desc}</p>
+            </div>
+            <button type="button" class="retro-btn ${active ? 'retro-btn-green' : (unlocked ? '' : (canBuy ? 'retro-btn-gold' : ''))} w-full py-1.5 rounded-lg text-xs font-bold" ${(!unlocked && !canBuy) ? 'disabled' : ''}>
+              ${active ? '使用中' : (unlocked ? '切換外觀' : `解鎖 ●${t.cost}`)}
+            </button>
+          `;
+          card.querySelector('button').addEventListener('click', () => {
+            if (active) return;
+            if (!unlocked) {
+              if (save.coins < t.cost) return;
+              save.coins -= t.cost;
+              save.unlockedThemes.push(t.id);
+              Sound.levelUp();
+            } else {
+              Sound.rotate();
+            }
+            save.currentTheme = t.id;
+            persistSave();
+            applyTheme();
+            renderSettingsModal();
+            updateHUD();
+          });
+          list.appendChild(card);
+        });
+
+        document.getElementById('optSfx').checked = !!save.settings.sfx;
+        document.getElementById('optBgm').checked = !!save.settings.bgm;
+        document.getElementById('optGhost').checked = !!save.settings.ghost;
+        document.getElementById('optGrid').checked = !!save.settings.grid;
+
+        document.getElementById('statBest').textContent = save.highScore.toLocaleString();
+        document.getElementById('statLines').textContent = save.totalLines.toLocaleString();
+        document.getElementById('statTetris').textContent = save.totalTetrises.toLocaleString();
+        document.getElementById('statGames').textContent = save.totalGames.toLocaleString();
+      }
+
+      function applyTheme() {
+        const root = document.getElementById('consoleRoot');
+        root.classList.remove('theme-arcade', 'theme-handheld', 'theme-famicom', 'theme-gold');
+        root.classList.add('theme-' + (THEMES[save.currentTheme] ? save.currentTheme : 'arcade'));
+        renderSideCanvases();
+        drawBoard();
+      }
+
+      /* ==========================================================================
+         10. CLASSIC 3D BEVELED BLOCK RENDERING & PARTICLES
+         ========================================================================== */
+      function drawClassicBlock(targetCtx, px, py, size, color, isGolden = false, isLcd = false) {
+        if (isLcd) {
+          // Authentic 1989 Game Boy dot-matrix brick
+          targetCtx.fillStyle = '#0f380f';
+          targetCtx.fillRect(px + 1, py + 1, size - 2, size - 2);
+          targetCtx.fillStyle = '#8bac0f';
+          targetCtx.fillRect(px + 4, py + 4, size - 8, size - 8);
+          targetCtx.fillStyle = isGolden ? '#306230' : '#0f380f';
+          targetCtx.fillRect(px + 7, py + 7, size - 14, size - 14);
+          if (isGolden && size >= 18) {
+            targetCtx.fillStyle = '#9bbc0f';
+            targetCtx.font = `bold ${Math.floor(size * 0.48)}px sans-serif`;
+            targetCtx.textAlign = 'center';
+            targetCtx.textBaseline = 'middle';
+            targetCtx.fillText('★', px + size / 2, py + size / 2 + 1);
+          }
+          return;
+        }
+
+        const fill = isGolden ? '#f7c53b' : color;
+        targetCtx.fillStyle = fill;
+        targetCtx.fillRect(px, py, size, size);
+
+        const b = Math.max(2, Math.floor(size * 0.14));
+
+        // Top & Left classic bright bevel
+        targetCtx.fillStyle = isGolden ? 'rgba(255,255,230,0.68)' : 'rgba(255,255,255,0.42)';
+        targetCtx.beginPath();
+        targetCtx.moveTo(px, py);
+        targetCtx.lineTo(px + size, py);
+        targetCtx.lineTo(px + size - b, py + b);
+        targetCtx.lineTo(px + b, py + b);
+        targetCtx.lineTo(px + b, py + size - b);
+        targetCtx.lineTo(px, py + size);
+        targetCtx.closePath();
+        targetCtx.fill();
+
+        // Bottom & Right classic dark shadow bevel
+        targetCtx.fillStyle = 'rgba(0,0,0,0.36)';
+        targetCtx.beginPath();
+        targetCtx.moveTo(px + size, py);
+        targetCtx.lineTo(px + size, py + size);
+        targetCtx.lineTo(px, py + size);
+        targetCtx.lineTo(px + b, py + size - b);
+        targetCtx.lineTo(px + size - b, py + size - b);
+        targetCtx.lineTo(px + size - b, py + b);
+        targetCtx.closePath();
+        targetCtx.fill();
+
+        // Crisp subtle inner face border
+        targetCtx.strokeStyle = 'rgba(0,0,0,0.28)';
+        targetCtx.lineWidth = 1;
+        targetCtx.strokeRect(px + 0.5, py + 0.5, size - 1, size - 1);
+
+        // Specular retro glint dot
+        targetCtx.fillStyle = 'rgba(255,255,255,0.45)';
+        targetCtx.fillRect(px + b + 1, py + b + 1, Math.max(2, b - 1), Math.max(2, b - 1));
+
+        // Golden Star Emblem
+        if (isGolden && size >= 18) {
+          targetCtx.fillStyle = '#5c3400';
+          targetCtx.font = `bold ${Math.floor(size * 0.52)}px sans-serif`;
+          targetCtx.textAlign = 'center';
+          targetCtx.textBaseline = 'middle';
+          targetCtx.fillText('★', px + size / 2, py + size / 2 + 1);
+        }
+      }
+
+      function spawnParticles(x, y, color, count) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.2 + Math.random() * 3.4;
+          game.particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            size: 3 + Math.random() * 4,
+            color,
+            life: 1
+          });
+        }
+      }
+
+      function drawBoard() {
+        const theme = THEMES[save.currentTheme] || THEMES.arcade;
+        ctx.fillStyle = theme.boardBg;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Classic subtle grid
+        if (save.settings.grid) {
+          ctx.strokeStyle = theme.gridLine;
+          ctx.lineWidth = 1;
+          for (let c = 1; c < COLS; c++) {
+            ctx.beginPath();
+            ctx.moveTo(c * CELL + 0.5, 0);
+            ctx.lineTo(c * CELL + 0.5, canvas.height);
+            ctx.stroke();
+          }
+          for (let r = 1; r < ROWS; r++) {
+            ctx.beginPath();
+            ctx.moveTo(0, r * CELL + 0.5);
+            ctx.lineTo(canvas.width, r * CELL + 0.5);
+            ctx.stroke();
+          }
+        }
+
+        // Subtle danger line near top (row 3)
+        ctx.strokeStyle = theme.isLcd ? 'rgba(15,56,15,0.22)' : 'rgba(235,87,87,0.22)';
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(0, 3 * CELL);
+        ctx.lineTo(canvas.width, 3 * CELL);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Draw locked blocks
+        for (let r = 0; r < ROWS; r++) {
+          const flashing = game.clearFlash && game.clearFlash.rows.includes(r);
+          for (let c = 0; c < COLS; c++) {
+            const cell = game.board[r][c];
+            if (!cell) continue;
+            if (flashing) {
+              const pulse = Math.floor(game.clearFlash.timer / 45) % 2 === 0;
+              ctx.fillStyle = pulse ? '#fff5c2' : '#f5b942';
+              ctx.fillRect(c * CELL + 1, r * CELL + 1, CELL - 2, CELL - 2);
+            } else {
+              drawClassicBlock(ctx, c * CELL, r * CELL, CELL, theme.colors[cell.type], cell.golden, theme.isLcd);
+            }
+          }
+        }
+
+        // Draw Ghost Piece & Active Piece
+        if (game.current && !game.clearFlash) {
+          if (save.settings.ghost) {
+            let ghostY = 0;
+            while (!collides(game.current, 0, ghostY + 1)) ghostY++;
+            const ghostCells = getPieceCells(game.current, 0, ghostY);
+            ghostCells.forEach(c => {
+              if (c.y >= 0) {
+                ctx.fillStyle = theme.ghostFill;
+                ctx.fillRect(c.x * CELL + 2, c.y * CELL + 2, CELL - 4, CELL - 4);
+                ctx.strokeStyle = theme.ghostStroke;
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(c.x * CELL + 2.5, c.y * CELL + 2.5, CELL - 5, CELL - 5);
+              }
+            });
+          }
+
+          const activeCells = getPieceCells(game.current);
+          activeCells.forEach(c => {
+            if (c.y >= 0) {
+              drawClassicBlock(ctx, c.x * CELL, c.y * CELL, CELL, theme.colors[game.current.type], c.isGolden, theme.isLcd);
+            }
+          });
+        }
+
+        // Draw Particles
+        for (const pt of game.particles) {
+          ctx.globalAlpha = Math.max(0, pt.life);
+          ctx.fillStyle = pt.color;
+          ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function drawMiniPiece(targetCtx, type, cx, cy, cellSize) {
+        if (!type) return;
+        const theme = THEMES[save.currentTheme] || THEMES.arcade;
+        const shape = SHAPES[type][0];
+        let minR = 9, maxR = -1, minC = 9, maxC = -1;
+        shape.forEach((row, r) => row.forEach((v, c) => {
+          if (v) { minR = Math.min(minR, r); maxR = Math.max(maxR, r); minC = Math.min(minC, c); maxC = Math.max(maxC, c); }
+        }));
+        const w = (maxC - minC + 1) * cellSize;
+        const h = (maxR - minR + 1) * cellSize;
+        const startX = Math.round(cx - w / 2);
+        const startY = Math.round(cy - h / 2);
+
+        for (let r = minR; r <= maxR; r++) {
+          for (let c = minC; c <= maxC; c++) {
+            if (shape[r][c]) {
+              drawClassicBlock(
+                targetCtx,
+                startX + (c - minC) * cellSize,
+                startY + (r - minR) * cellSize,
+                cellSize,
+                theme.colors[type],
+                false,
+                theme.isLcd
+              );
+            }
+          }
+        }
+      }
+
+      function renderSideCanvases() {
+        // Hold Desktop & Mobile
+        holdDesktopCtx.clearRect(0, 0, 120, 68);
+        holdMobileCtx.clearRect(0, 0, 54, 32);
+        if (game.hold) {
+          holdDesktopCtx.globalAlpha = game.holdUsed ? 0.45 : 1;
+          drawMiniPiece(holdDesktopCtx, game.hold, 60, 34, 18);
+          holdDesktopCtx.globalAlpha = 1;
+
+          holdMobileCtx.globalAlpha = game.holdUsed ? 0.45 : 1;
+          drawMiniPiece(holdMobileCtx, game.hold, 27, 16, 9);
+          holdMobileCtx.globalAlpha = 1;
+        }
+
+        // Next Queue Desktop (1 to 4 pieces depending on upgrade)
+        const showCount = Math.min(4, 1 + (save.upgrades.preview || 0));
+        document.getElementById('previewLevelTag').textContent = `預覽 ${showCount} 個`;
+        const canvasEl = document.getElementById('nextCanvasDesktop');
+        const targetH = Math.max(76, showCount * 52);
+        if (canvasEl.height !== targetH) canvasEl.height = targetH;
+        nextDesktopCtx.clearRect(0, 0, 120, targetH);
+
+        for (let i = 0; i < showCount; i++) {
+          const t = game.nextQueue[i];
+          if (t) {
+            drawMiniPiece(nextDesktopCtx, t, 60, 26 + i * 52, i === 0 ? 18 : 14);
+          }
+        }
+
+        // Next Mobile (shows primary next piece clearly)
+        nextMobileCtx.clearRect(0, 0, 54, 32);
+        if (game.nextQueue[0]) {
+          drawMiniPiece(nextMobileCtx, game.nextQueue[0], 27, 16, 9);
+        }
+      }
+
+      /* ==========================================================================
+         11. HUD, FLOATING TOASTS & GAME LIFECYCLE
+         ========================================================================== */
+      function showFloatText(text, color = '#ffd966', topPct = 42) {
+        const layer = document.getElementById('floatingLayer');
+        const el = document.createElement('div');
+        el.className = 'toast-float absolute left-1/2 px-2.5 py-1 rounded-lg bg-black/75 border border-white/20 text-xs font-extrabold whitespace-nowrap shadow-lg';
+        el.style.top = topPct + '%';
+        el.style.color = color;
+        el.textContent = text;
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }
+
+      function updateBadges() {
+        const claimable = countClaimableRewards();
+        const badge = document.getElementById('rewardBadge');
+        if (claimable > 0) {
+          badge.textContent = claimable;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+
+        const upDot = document.getElementById('upgradeDot');
+        upDot.classList.toggle('hidden', !canAffordAnyUpgrade());
+
+        const dailyQuick = document.getElementById('btnDailyQuick');
+        dailyQuick.classList.toggle('hidden', save.lastDailyDate === todayStr());
+      }
+
+      function updateHUD() {
+        const { rankLv, title } = getRankInfo();
+        document.getElementById('rankBadge').textContent = `Lv.${rankLv} ${title}`;
+        document.getElementById('coinDisplay').textContent = save.coins.toLocaleString();
+
+        // Scores & Stats
+        document.getElementById('scoreDesktop').textContent = game.score.toLocaleString();
+        document.getElementById('bestDesktop').textContent = save.highScore.toLocaleString();
+        document.getElementById('levelDesktop').textContent = `Lv.${game.level}`;
+        document.getElementById('linesDesktop').textContent = game.lines;
+        document.getElementById('comboDesktop').textContent = game.combo;
+
+        document.getElementById('scoreMobile').textContent = game.score.toLocaleString();
+        document.getElementById('levelLinesMobile').textContent = `L${game.level} · ${game.lines}行`;
+
+        // Level progress
+        document.getElementById('nextLvLinesText').textContent = `${game.linesInLevel} / ${game.linesNeeded} 行`;
+        document.getElementById('nextLvBar').style.width = `${Math.min(100, (game.linesInLevel / game.linesNeeded) * 100)}%`;
+
+        // Skills & Shield counts
+        document.getElementById('countBombDesktop').textContent = `x${save.inventory.bomb}`;
+        document.getElementById('countMagicIDesktop').textContent = `x${save.inventory.magicI}`;
+        document.getElementById('countSlowDesktop').textContent = `x${save.inventory.slowMo}`;
+        document.getElementById('shieldCountDesktop').textContent = `x${game.running ? game.runMod.shields : (1 + Math.floor((save.upgrades.starterKit + 1) / 2))}`;
+
+        document.getElementById('countBombMobile').textContent = `x${save.inventory.bomb}`;
+        document.getElementById('countMagicIMobile').textContent = `x${save.inventory.magicI}`;
+        document.getElementById('countSlowMobile').textContent = `x${save.inventory.slowMo}`;
+
+        // Chest bar & button
+        document.getElementById('chestProgressText').textContent = `${save.chestLines} / 10 行`;
+        document.getElementById('chestProgressBar').style.width = `${(save.chestLines / 10) * 100}%`;
+        const chestDesk = document.getElementById('btnOpenChestDesktop');
+        const chestMob = document.getElementById('btnOpenChestMobile');
+        document.getElementById('chestReadyCountDesktop').textContent = save.chestsReady;
+        document.getElementById('chestReadyCountMobile').textContent = save.chestsReady;
+        if (save.chestsReady > 0) {
+          chestDesk.classList.remove('hidden');
+          chestDesk.classList.add('chest-ready');
+          chestMob.classList.remove('hidden');
+        } else {
+          chestDesk.classList.add('hidden');
+          chestDesk.classList.remove('chest-ready');
+          chestMob.classList.add('hidden');
+        }
+
+        // Run perks tags
+        const perksEl = document.getElementById('runPerksList');
+        if (game.runPerks.length === 0) {
+          perksEl.innerHTML = '<span class="opacity-65">升級時可三選一強化</span>';
+        } else {
+          perksEl.innerHTML = game.runPerks.map(p =>
+            `<span class="px-1.5 py-0.5 rounded bg-[#f5b942]/20 border border-[#f5b942]/50 text-[#ffd966]">${p}</span>`
+          ).join('');
+        }
+
+        // Fever & Status bar
+        const bezel = document.getElementById('boardBezel');
+        if (game.feverTimer > 0) {
+          document.getElementById('feverLabel').textContent = `FEVER 雙倍中 (${Math.ceil(game.feverTimer / 1000)}s)`;
+          document.getElementById('feverBar').style.width = `${(game.feverTimer / 12000) * 100}%`;
+          bezel.classList.add('fever-active');
+        } else {
+          document.getElementById('feverLabel').textContent = `狂熱槽 FEVER ${Math.floor(game.fever)}%`;
+          document.getElementById('feverBar').style.width = `${game.fever}%`;
+          bezel.classList.remove('fever-active');
+        }
+
+        const statusTag = document.getElementById('statusTag');
+        if (game.slowMoTimer > 0) {
+          statusTag.textContent = `時光緩流 ${Math.ceil(game.slowMoTimer / 1000)}s`;
+        } else {
+          statusTag.textContent = game.mode === 'zen' ? '禪意慢速' : '經典輕鬆';
+        }
+
+        document.getElementById('btnPause').textContent = game.paused ? '繼續' : '暫停';
+        document.getElementById('btnToggleSound').textContent = save.settings.sfx ? '音效:開' : '音效:關';
+        updateBadges();
+      }
+
+      function startNewGame() {
+        Sound.unlock();
+        game.board = createEmptyBoard();
+        game.bag = [];
+        game.nextQueue = [];
+        game.hold = null;
+        game.holdUsed = false;
+        game.score = 0;
+        game.lines = 0;
+        game.level = 1;
+        game.linesInLevel = 0;
+        game.linesNeeded = 6;
+        game.combo = 0;
+        game.maxComboRun = 0;
+        game.runCoins = 0;
+        game.dropAcc = 0;
+        game.lockTimer = 0;
+        game.clearFlash = null;
+        game.particles = [];
+        game.fever = 0;
+        game.feverTimer = 0;
+        game.slowMoTimer = 0;
+        game.runPerks = [];
+
+        // Starter kit perks
+        const kitLv = save.upgrades.starterKit || 0;
+        const shields = 1 + Math.floor((kitLv + 1) / 2) + (save.inventory.shield > 0 ? 1 : 0);
+        if (save.inventory.shield > 0) save.inventory.shield--;
+        if (kitLv > 0) {
+          const bonusItems = ['bomb', 'magicI', 'slowMo'];
+          for (let i = 0; i < kitLv; i++) {
+            save.inventory[bonusItems[i % bonusItems.length]]++;
+          }
+        }
+
+        game.runMod = {
+          scoreMult: 1,
+          coinMult: 1,
+          speedFactor: 1,
+          goldenChance: 0.20,
+          goldenBonus: 22,
+          feverRate: 1,
+          shields
+        };
+
+        save.totalGames++;
+        persistSave();
+
+        game.running = true;
+        game.paused = false;
+        game.over = false;
+
+        document.getElementById('gameOverlay').classList.add('hidden');
+        document.getElementById('gameOverSummary').classList.add('hidden');
+        document.getElementById('btnRestartGame').classList.add('hidden');
+
+        spawnNext();
+        updateHUD();
+        Sound.startBgm();
+      }
+
+      function togglePause(forcePause = null) {
+        if (!game.running || game.over) return;
+        // Don't unpause if level-up modal is open
+        if (!document.getElementById('levelUpModal').classList.contains('hidden')) return;
+
+        game.paused = forcePause !== null ? forcePause : !game.paused;
+        const overlay = document.getElementById('gameOverlay');
+        if (game.paused) {
+          Sound.stopBgm();
+          document.getElementById('overlayBadge').textContent = '遊戲暫停';
+          document.getElementById('overlayTitle').textContent = '休息一下';
+          document.getElementById('overlayDesc').textContent = '進度已完整保留，隨時可回來繼續消除或前往工坊升級！';
+          document.getElementById('modeSelector').classList.add('hidden');
+          document.getElementById('gameOverSummary').classList.add('hidden');
+          document.getElementById('btnStartGame').textContent = '繼續遊戲';
+          document.getElementById('btnRestartGame').classList.remove('hidden');
+          overlay.classList.remove('hidden');
+        } else {
+          overlay.classList.add('hidden');
+          Sound.startBgm();
+        }
+        updateHUD();
+      }
+
+      function endGame() {
+        game.running = false;
+        game.paused = false;
+        game.over = true;
+        Sound.stopBgm();
+        Sound.gameOver();
+
+        // Consolation participation reward so every run feels rewarding!
+        const bonusCoins = 20 + Math.floor(game.score / 500);
+        addCoins(bonusCoins);
+        game.runCoins += bonusCoins;
+        checkAchievements();
+        persistSave();
+
+        document.getElementById('overlayBadge').textContent = '本局結算 · 辛苦了！';
+        document.getElementById('overlayTitle').textContent = '精彩對局';
+        document.getElementById('overlayDesc').textContent = '已額外發放參與金幣，去升級工坊強化能力後再創佳績！';
+        document.getElementById('modeSelector').classList.remove('hidden');
+        document.getElementById('gameOverSummary').classList.remove('hidden');
+        document.getElementById('goScore').textContent = game.score.toLocaleString();
+        document.getElementById('goLines').textContent = `${game.lines} 行`;
+        document.getElementById('goCombo').textContent = `${game.maxComboRun} 連擊`;
+        document.getElementById('goCoins').textContent = `+${game.runCoins} 金幣`;
+        document.getElementById('btnStartGame').textContent = '再玩一局';
+        document.getElementById('btnRestartGame').classList.add('hidden');
+        document.getElementById('gameOverlay').classList.remove('hidden');
+        updateHUD();
+      }
+
+      /* ==========================================================================
+         12. MAIN ANIMATION LOOP
+         ========================================================================== */
+      let lastTime = performance.now();
+      function loop(now) {
+        const dt = Math.min(100, now - lastTime);
+        lastTime = now;
+
+        if (game.running && !game.paused) {
+          // Timers
+          if (game.feverTimer > 0) {
+            game.feverTimer = Math.max(0, game.feverTimer - dt);
+            if (game.feverTimer === 0) updateHUD();
+          }
+          if (game.slowMoTimer > 0) {
+            game.slowMoTimer = Math.max(0, game.slowMoTimer - dt);
+            if (game.slowMoTimer === 0) updateHUD();
+          }
+
+          // Line Clear Flash Animation
+          if (game.clearFlash) {
+            game.clearFlash.timer -= dt;
+            if (game.clearFlash.timer <= 0) {
+              const rows = game.clearFlash.rows;
+              game.clearFlash = null;
+              finalizeRowClear(rows, false);
+            }
+          } else if (game.current) {
+            const dropMs = getDropIntervalMs();
+            game.dropAcc += dt;
+            if (game.dropAcc >= dropMs) {
+              game.dropAcc = 0;
+              if (!collides(game.current, 0, 1)) {
+                game.current.y++;
+              }
+            }
+            // Generous lock delay when resting on ground
+            if (collides(game.current, 0, 1)) {
+              game.lockTimer += dt;
+              if (game.lockTimer >= getLockDelayMs()) {
+                lockCurrentPiece();
+              }
+            } else {
+              game.lockTimer = 0;
+            }
+          }
+        }
+
+        // Update particles even during pause/end for smooth polish
+        for (let i = game.particles.length - 1; i >= 0; i--) {
+          const pt = game.particles[i];
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          pt.vy += 0.14;
+          pt.life -= dt * 0.0022;
+          if (pt.life <= 0) game.particles.splice(i, 1);
+        }
+
+        // Update active timer HUD text smoothly
+        if (game.running && !game.paused && (game.feverTimer > 0 || game.slowMoTimer > 0)) {
+          if (Math.floor(now / 250) !== Math.floor((now - dt) / 250)) {
+            updateHUD();
+          }
+        }
+
+        drawBoard();
+        requestAnimationFrame(loop);
+      }
+
+      /* ==========================================================================
+         13. INPUT BINDINGS (KEYBOARD + H5 TOUCH + SWIPE + MODALS)
+         ========================================================================== */
+      document.addEventListener('keydown', (e) => {
+        // Ignore if a modal is open
+        const anyModalOpen = ['levelUpModal', 'upgradesModal', 'rewardsModal', 'settingsModal', 'chestPopupModal']
+          .some(id => !document.getElementById(id).classList.contains('hidden'));
+        if (anyModalOpen) return;
+
+        if (['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp', 'Space', ' '].includes(e.key)) {
+          e.preventDefault();
+        }
+        if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+          togglePause();
+          return;
+        }
+        if (!game.running || game.paused) {
+          if (e.key === 'Enter' && !game.running) startNewGame();
+          return;
+        }
+
+        switch (e.key) {
+          case 'ArrowLeft': case 'a': case 'A': movePiece(-1, 0); break;
+          case 'ArrowRight': case 'd': case 'D': movePiece(1, 0); break;
+          case 'ArrowDown': case 's': case 'S': movePiece(0, 1, true); break;
+          case 'ArrowUp': case 'w': case 'W': case 'x': case 'X': rotatePiece(1); break;
+          case 'z': case 'Z': rotatePiece(-1); break;
+          case ' ': hardDrop(); break;
+          case 'c': case 'C': case 'Shift': holdCurrentPiece(); break;
+          case '1': useSkillBomb(); break;
+          case '2': useSkillMagicI(); break;
+          case '3': useSkillSlowMo(); break;
+        }
+      });
+
+      // Tactile Auto-Repeat Touch Helper for H5 D-Pad
+      function bindRepeatButton(id, action) {
+        const btn = document.getElementById(id);
+        let delayTimer = null;
+        let repeatTimer = null;
+
+        const stop = () => {
+          btn.classList.remove('is-pressed');
+          if (delayTimer) { clearTimeout(delayTimer); delayTimer = null; }
+          if (repeatTimer) { clearInterval(repeatTimer); repeatTimer = null; }
+        };
+        const start = (e) => {
+          e.preventDefault();
+          Sound.unlock();
+          stop();
+          btn.classList.add('is-pressed');
+          action();
+          delayTimer = setTimeout(() => {
+            repeatTimer = setInterval(action, 68);
+          }, 165);
+        };
+
+        btn.addEventListener('pointerdown', start);
+        btn.addEventListener('pointerup', stop);
+        btn.addEventListener('pointerleave', stop);
+        btn.addEventListener('pointercancel', stop);
+      }
+
+      bindRepeatButton('touchLeft', () => movePiece(-1, 0));
+      bindRepeatButton('touchRight', () => movePiece(1, 0));
+      bindRepeatButton('touchDown', () => movePiece(0, 1, true));
+
+      ['touchRotate', 'touchRotateAlt'].forEach(id => {
+        document.getElementById(id).addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          Sound.unlock();
+          rotatePiece(1);
+        });
+      });
+      document.getElementById('touchHardDrop').addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        Sound.unlock();
+        hardDrop();
+      });
+      document.getElementById('touchHold').addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        Sound.unlock();
+        holdCurrentPiece();
+      });
+
+      // Gentle Swipe Gestures directly on the Canvas for H5 mobile comfort
+      let touchStartX = 0, touchStartY = 0, touchMoved = false, lastStepX = 0;
+      canvas.addEventListener('touchstart', (e) => {
+        if (!game.running || game.paused || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        touchStartX = lastStepX = t.clientX;
+        touchStartY = t.clientY;
+        touchMoved = false;
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (!game.running || game.paused || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const dx = t.clientX - lastStepX;
+        const dy = t.clientY - touchStartY;
+        if (Math.abs(dx) >= 24) {
+          movePiece(dx > 0 ? 1 : -1, 0);
+          lastStepX = t.clientX;
+          touchMoved = true;
+        }
+        if (dy >= 42) {
+          movePiece(0, 1, true);
+          touchStartY = t.clientY;
+          touchMoved = true;
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchend', () => {
+        if (!game.running || game.paused) return;
+        if (!touchMoved) rotatePiece(1);
+      }, { passive: true });
+
+      // Buttons & Modals
+      document.getElementById('btnStartGame').addEventListener('click', () => {
+        if (game.running && game.paused) {
+          togglePause(false);
+        } else {
+          startNewGame();
+        }
+      });
+      document.getElementById('btnRestartGame').addEventListener('click', startNewGame);
+      document.getElementById('btnPause').addEventListener('click', () => togglePause());
+      document.getElementById('holdBoxDesktop').addEventListener('click', holdCurrentPiece);
+
+      // Mode selection buttons
+      document.querySelectorAll('.mode-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          game.mode = btn.dataset.mode;
+          document.querySelectorAll('.mode-opt').forEach(b => {
+            b.classList.toggle('retro-btn-gold', b.dataset.mode === game.mode);
+          });
+          Sound.rotate();
+          updateHUD();
+        });
+      });
+
+      // Skills buttons
+      ['skillBombDesktop', 'skillBombMobile'].forEach(id => document.getElementById(id).addEventListener('click', useSkillBomb));
+      ['skillMagicIDesktop', 'skillMagicIMobile'].forEach(id => document.getElementById(id).addEventListener('click', useSkillMagicI));
+      ['skillSlowDesktop', 'skillSlowMobile'].forEach(id => document.getElementById(id).addEventListener('click', useSkillSlowMo));
+
+      // Chest & Daily buttons
+      ['btnOpenChestDesktop', 'btnOpenChestMobile', 'btnClaimChestModal'].forEach(id =>
+        document.getElementById(id).addEventListener('click', openRewardChest)
+      );
+      ['btnClaimDaily', 'btnDailyQuick'].forEach(id =>
+        document.getElementById(id).addEventListener('click', claimDailyGift)
+      );
+
+      // Open Modals (auto-pause if playing)
+      function openModal(id, renderFn) {
+        if (game.running && !game.paused) togglePause(true);
+        if (renderFn) renderFn();
+        document.getElementById(id).classList.remove('hidden');
+      }
+
+      document.getElementById('btnOpenUpgrades').addEventListener('click', () => openModal('upgradesModal', renderShopModal));
+      document.getElementById('btnOpenRewards').addEventListener('click', () => openModal('rewardsModal', renderRewardsModal));
+      document.getElementById('btnOpenSettings').addEventListener('click', () => openModal('settingsModal', renderSettingsModal));
+
+      document.getElementById('tabPermUpgrades').addEventListener('click', () => { shopTab = 'upgrades'; renderShopModal(); });
+      document.getElementById('tabItemSupply').addEventListener('click', () => { shopTab = 'items'; renderShopModal(); });
+      document.getElementById('tabMissions').addEventListener('click', () => { rewardsTab = 'missions'; renderRewardsModal(); });
+      document.getElementById('tabAchievements').addEventListener('click', () => { rewardsTab = 'achievements'; renderRewardsModal(); });
+
+      // Close modal buttons
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.dataset.close).classList.add('hidden');
+        });
+      });
+
+      // Sound quick toggle & Settings checkboxes
+      document.getElementById('btnToggleSound').addEventListener('click', () => {
+        Sound.unlock();
+        save.settings.sfx = !save.settings.sfx;
+        if (!save.settings.sfx) {
+          save.settings.bgm = false;
+          Sound.stopBgm();
+        }
+        persistSave();
+        updateHUD();
+      });
+
+      document.getElementById('optSfx').addEventListener('change', (e) => {
+        save.settings.sfx = e.target.checked;
+        persistSave();
+        updateHUD();
+      });
+      document.getElementById('optBgm').addEventListener('change', (e) => {
+        Sound.unlock();
+        save.settings.bgm = e.target.checked;
+        persistSave();
+        if (save.settings.bgm) Sound.startBgm(); else Sound.stopBgm();
+      });
+      document.getElementById('optGhost').addEventListener('change', (e) => {
+        save.settings.ghost = e.target.checked;
+        persistSave();
+      });
+      document.getElementById('optGrid').addEventListener('change', (e) => {
+        save.settings.grid = e.target.checked;
+        persistSave();
+      });
+
+      // Host live theme sync support
+      window.addEventListener('themechange', () => {
+        drawBoard();
+        renderSideCanvases();
+      });
+
+      /* ==========================================================================
+         14. INITIALIZATION
+         ========================================================================== */
+      game.board = createEmptyBoard();
+      applyTheme();
+      updateHUD();
+      renderSideCanvases();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
